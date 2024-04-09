@@ -1,5 +1,4 @@
 body {
-    margin: 50px auto;
     text-align: center;
     font-family: Verdana, Geneva, Tahoma, sans-serif;
 }
@@ -39,6 +38,10 @@ li button, li form button {
     padding: 5px;
 }
 
-#map { height: 700px;
-    width: 700px;
+#map { 
+    position: absolute;
+    right: 0px;
+    height: 100vh;
+    width: 50vw;
+    
     }

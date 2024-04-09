@@ -10,7 +10,7 @@ let todoList = document.querySelector("ul")
 
 const key = 'PR3R7lVXPeqogGsuGs6t'
 
-var map = L.map('map').setView([51.505, -0.09], 13);
+var map = L.map('map').setView([56.149667, 10.20389], 13);
 L.tileLayer(`https://api.maptiler.com/maps/streets-v2/{z}/{x}/{y}.png?key=${key}`,{ //style URL
     tileSize: 512,
     zoomOffset: -1,
@@ -23,7 +23,8 @@ let marker = L.marker([56.16265242067542, 10.147376098763688]).addTo(map)
 marker.bindPopup("<b>Borgertip</b><br>Her er der et kæmpe hul i vejen")
 
 function onMapClick(e) {
-    alert("You clicked the map at " + e.latlng);
+    let marker = L.marker(e.latlng).addTo(map)
+    marker.bindPopup("<b>Borgertip</b><br>Her er der et kæmpe hul i vejen")
 }
 
 map.on('click', onMapClick);
