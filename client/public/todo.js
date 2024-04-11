@@ -8,6 +8,7 @@ let currentMarker;
 
 const key = 'PR3R7lVXPeqogGsuGs6t';
 
+
 var map = L.map('map').setView([56.149667, 10.18000], 12);
 L.tileLayer(`https://api.maptiler.com/maps/streets-v2/{z}/{x}/{y}.png?key=${key}`, {
     tileSize: 512,
@@ -20,7 +21,7 @@ L.tileLayer(`https://api.maptiler.com/maps/streets-v2/{z}/{x}/{y}.png?key=${key}
 
 
 let marker = L.marker([56.16265242067542, 10.147376098763688]).addTo(map);
-marker.bindPopup("<b>Borgertip</b><br>Her er der et kæmpe hul i vejen");
+marker.bindPopup("<b>Borgertip</b><br>Her er der et kæmpe hul i vejen<br>Indsendt af Thomas");
 
 function onMapClick(e) {
     modal.style.display = "block";
@@ -36,7 +37,7 @@ addButton.addEventListener("click",function(){
 
     // Add a marker to the map with the provided title and description
     currentMarker.addTo(map);
-    currentMarker.bindPopup(`<b>${category}</b><br>${description}<br>${"Fra: " +name}`).openPopup();
+    currentMarker.bindPopup(`<b>${category}</b><br>${description}<br>${"Indsendt af" +name}`).openPopup();
     console.log(currentMarker.getLatLng())
 
     addNewTip(category, description, author, currentMarker.getLatLng().lat, currentMarker.getLatLng().lng)
@@ -76,11 +77,6 @@ async function postTipToServer(data = {}){
   return await response.json()
 }
 
-
-
-
-
-    
 
 
 map.on('click', onMapClick);
