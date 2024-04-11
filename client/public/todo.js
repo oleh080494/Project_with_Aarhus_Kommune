@@ -30,10 +30,11 @@ addButton.addEventListener("click",function(){
     // Get the values from the input fields
     let title = document.getElementById('title').value;
     let description = document.getElementById('description').value;
+    let name = document.getElementById('name').value;
 
     // Add a marker to the map with the provided title and description
     currentMarker.addTo(map);
-    currentMarker.bindPopup(`<b>${title}</b><br>${description}`).openPopup();
+    currentMarker.bindPopup(`<b>${title}</b><br>${description}<br>${"Fra: " +name}`).openPopup();
 
     // Close the modal
     modal.style.display = "none";
@@ -41,6 +42,7 @@ addButton.addEventListener("click",function(){
     // Clear the input fields
     document.getElementById('title').value = "";
     document.getElementById('description').value = "";
+    document.getElementById('name').value = "";
 });
 
 
