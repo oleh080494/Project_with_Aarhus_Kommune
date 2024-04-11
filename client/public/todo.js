@@ -24,7 +24,7 @@ marker.bindPopup("<b>Borgertip</b><br>Her er der et kæmpe hul i vejen")
 
 function onMapClick(e) {
     modal.style.display = "block";
-    let marker = L.marker(e.latlng).addTo(map)
+    let marker = L.marker(e.latlng, draggable = true).addTo(map)
     marker.bindPopup("<b>Borgertip</b><br>Her er der et kæmpe hul i vejen")
 }
 
