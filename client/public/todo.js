@@ -129,11 +129,10 @@ async function generateTipList(){
     let tips = await getTipsFromServer()
     let tipsList = document.getElementById("tipsList")
     tips.forEach(tip => {
-        let row = document.createElement("div");
-        row.classList.add("tip");
-        row.classList.add("row");
+        let tipItem = document.createElement("li");
+        tipItem.classList.add("tip");
         console.log("Added list item");
-        tipsList.appendChild(row);
+        tipsList.appendChild(tipItem);
     })
 }
 

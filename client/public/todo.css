@@ -87,8 +87,11 @@ button {
     position: relative; /* Add position relative to enable absolute positioning within */
 }
 
-
-
+#tipsList{
+    overflow-y:scroll;
+    list-style-type: none;
+    height: 85vh;
+}
 
 
 #map-container {
@@ -101,4 +104,10 @@ button {
     height: 40px;
     margin: 5px;
 }
+
+#sidebar {
+    height: 85vh;
+    
+}
+
 
