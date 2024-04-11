@@ -34,7 +34,7 @@ addButton.addEventListener("click",function(){
 
     // Add a marker to the map with the provided title and description
     currentMarker.addTo(map);
-    currentMarker.bindPopup(`<b>${title}</b><br>${description}<br>${"Fra: " +name}`).openPopup();
+    currentMarker.bindPopup(`<b>${title}</b><br>${description}<br>${"Indsendt af " +name}`).openPopup();
 
     // Close the modal
     modal.style.display = "none";
