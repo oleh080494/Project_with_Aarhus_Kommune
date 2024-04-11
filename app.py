@@ -150,7 +150,7 @@ def post_tip():
     category = request_data["category"]
     author = request_data["author"]
     currentDate = date.today()
-    longtitude = request_data["long"]
+    longtitude = request_data["lng"]
     latitude = request_data["lat"]
     if len(tip_list) < 1:
         new_id = 0
@@ -159,7 +159,6 @@ def post_tip():
     
     tip_list.append({"id": new_id, "category": category, "author":author, "description": description, "date":currentDate, "long":longtitude, "lat":latitude})
     print("id: " + str(new_id))
-    print(tip_list)
     return make_response(jsonify({"id": new_id, "category": category, "author":author, "description": description, "date":currentDate, "long":longtitude, "lat":latitude}), 200)
 
 """

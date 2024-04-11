@@ -17,6 +17,8 @@ L.tileLayer(`https://api.maptiler.com/maps/streets-v2/{z}/{x}/{y}.png?key=${key}
     crossOrigin: true
 }).addTo(map);
 
+
+
 let marker = L.marker([56.16265242067542, 10.147376098763688]).addTo(map);
 marker.bindPopup("<b>Borgertip</b><br>Her er der et kæmpe hul i vejen");
 
@@ -28,22 +30,54 @@ function onMapClick(e) {
 
 addButton.addEventListener("click",function(){
     // Get the values from the input fields
-    let title = document.getElementById('title').value;
+    let category = document.getElementById('category').value;
     let description = document.getElementById('description').value;
-    let name = document.getElementById('name').value;
+    let author = document.getElementById('author').value;
 
     // Add a marker to the map with the provided title and description
     currentMarker.addTo(map);
-    currentMarker.bindPopup(`<b>${title}</b><br>${description}<br>${"Fra: " +name}`).openPopup();
+    currentMarker.bindPopup(`<b>${category}</b><br>${description}<br>${"Fra: " +name}`).openPopup();
+    console.log(currentMarker.getLatLng())
+
+    addNewTip(category, description, author, currentMarker.getLatLng().lat, currentMarker.getLatLng().lng)
 
     // Close the modal
     modal.style.display = "none";
 
     // Clear the input fields
-    document.getElementById('title').value = "";
+    document.getElementById('category').value = "";
     document.getElementById('description').value = "";
-    document.getElementById('name').value = "";
+    document.getElementById('author').value = "";
 });
+
+
+async function addNewTip(category, description, author, lat, lng){
+  try {
+    let tipReturned = await postTipToServer({"category":category, "description":description, "author":author, "lat":lat, "lng":lng})
+    appendTipToList(tipReturned)
+  } catch(err) {
+    console.log(err)
+  }
+}
+
+async function postTipToServer(data = {}){
+  const response = await fetch('/tip', {
+      method: "POST",
+      headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+      },
+      body: JSON.stringify(data)
+  })
+  //We add this additional fail condition to capture connection issues
+  if (!response.ok) {
+      throw new Error(`Connection failed with status code ${response.status}`)
+  }
+  return await response.json()
+}
+
+
+
 
 
     
@@ -71,3 +105,7 @@ window.onclick = function (event) {
         modal.style.display = "none";
     }
 }
+
+fetch("localhost:8080/tips")
+  .then((response) => response.json())
+  .then((json) => console.log(json));
