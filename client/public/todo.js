@@ -26,6 +26,7 @@ marker.bindPopup("<b>Borgertip</b><br>Her er der et kæmpe hul i vejen");
 
 
 placeTipsOnMap()
+generateTipList()
 
 
 function onMapClick(e) {
@@ -43,7 +44,7 @@ addButton.addEventListener("click", function () {
   // Add a marker to the map with the provided title and description
   currentMarker.addTo(map);
   currentMarker
-    .bindPopup(`<b>${category}</b><br>${description}<br>${"Fra: " + name}`)
+    .bindPopup(`<b>${category}</b><br>${description}<br>${"Indsendt af" + name}`)
     .openPopup();
   console.log(currentMarker.getLatLng());
 
@@ -122,6 +123,18 @@ async function getTipsFromServer(){
       throw new Error(`Connection failed with status code ${response.status}`)
   }
   return await response.json()
+}
+
+async function generateTipList(){
+    let tips = await getTipsFromServer()
+    let tipsList = document.getElementById("tipsList")
+    tips.forEach(tip => {
+        let row = document.createElement("div");
+        row.classList.add("tip");
+        row.classList.add("row");
+        console.log("Added list item");
+        tipsList.appendChild(row);
+    })
 }
 
 

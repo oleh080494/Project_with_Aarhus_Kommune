@@ -29,29 +29,6 @@ button {
     margin-top: 10px;
 }
 
-ul {
-    list-style-type: none; 
-    padding: 0;
-    margin: 0 auto; 
-    text-align: left;
-    width: 458px;
-}
-
-ul li {
-    position:relative;
-    background: lightgray;
-    padding:10px;
-    margin:5px 0px;
-}
-
-li button, li form button {
-    position:absolute;
-    right:4px;
-    top:4px;
-    margin: 0px;
-    padding: 5px;
-}
-
 #map { 
     position: absolute;
     right: 0px;
@@ -110,23 +87,18 @@ li button, li form button {
     position: relative; /* Add position relative to enable absolute positioning within */
 }
 
-#list-container .tip-list {
-    padding: 20px;
-}
 
-#list-container ul {
-    list-style-type: none;
-    padding: 0;
-}
 
-#list-container ul li {
-    margin-bottom: 10px;
-    cursor: pointer;
-}
+
 
 #map-container {
     height: 100vh;
 }
 
-
+.tip {
+    border: 1px black;
+    background-color: #888;
+    height: 40px;
+    margin: 5px;
+}
 

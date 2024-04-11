@@ -23,11 +23,22 @@
     <div class="container-fluid">
         <div class="row">
             <div class="col-md-6" id="list-container">
-                <div class="tip-list">
-                    <ul>
-                        
-                    </ul>
+                <div class="col-md-2" id="sidebar" style="background-color: grey;">
+                    <p>hej</p>
                 </div>
+                <div class="col-md-10" id="listArea">
+                    <div class="row">
+                        <p>RANGERE | OPRETTELSESDATO | ID</p>
+                    </div>
+                    <div class="row">
+                        <div class="tip-list" id="tipsList">
+
+                        </div>
+                    </div>
+
+
+                </div>
+
             </div>
             <div class="col-md-6" id="map-container">
                 <div id="map"></div>
@@ -40,19 +51,19 @@
     <!-- The Modal -->
     <div id="myModal" class="modal">
 
-    <!-- Modal content -->
-    <div class="modal-content">
-        <span class="close">&times;</span>
-        <p>Tilføj et Borgertip</p>
-        <div class="input-container">
-            <input type="text" id="category" placeholder="Emne">
-            <p>Oprettet af:</p>
-            <input type="text" id="author" placeholder="Navn">
+        <!-- Modal content -->
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <p>Tilføj et Borgertip</p>
+            <div class="input-container">
+                <input type="text" id="category" placeholder="Emne">
+                <p>Oprettet af:</p>
+                <input type="text" id="author" placeholder="Navn">
+            </div>
+            <textarea id="description" placeholder="Beskrivelse"></textarea>
+            <button id="addButton">Tilføj Borgertip</button>
         </div>
-        <textarea id="description" placeholder="Beskrivelse"></textarea>
-        <button id="addButton">Tilføj Borgertip</button>
-    </div>
-    
+
 
     </div>
     <script type="text/javascript" src="todo.js"></script>
