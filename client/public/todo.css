@@ -61,6 +61,7 @@ button {
     top: 50%; /* Center vertically */
     left: 50%; /* Center horizontally */
     transform: translate(-100%, -50%); /* Center horizontally and vertically */
+    margin: 1.75rem auto;
 }
 
 /* The Close Button */
