@@ -44,7 +44,7 @@ addButton.addEventListener("click", function () {
   // Add a marker to the map with the provided title and description
   currentMarker.addTo(map);
   currentMarker
-    .bindPopup(`<b>${category}</b><br>${description}<br>${"Indsendt af" + name}`)
+    .bindPopup(`<b>${tip.category}</b><br>${tip.description}<br> insendt af ${tip.author}`)
     .openPopup();
   console.log(currentMarker.getLatLng());
 
@@ -102,7 +102,7 @@ async function placeTipsOnMap(){
     console.log(tips)
     tips.forEach(tip => {
       let marker = L.marker([tip.lat, tip.long]).addTo(map);
-      text = `<b>${tip.category}</b><br>${tip.description}`
+      text = `<b>${tip.category}</b><br>${tip.description}<br> insendt af ${tip.author}`
       marker.bindPopup(text);
     })
   }
