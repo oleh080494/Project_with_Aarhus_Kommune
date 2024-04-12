@@ -44,7 +44,7 @@ addButton.addEventListener("click", function () {
   // Add a marker to the map with the provided title and description
   currentMarker.addTo(map);
   currentMarker
-    .bindPopup(`<b>${tip.category}</b><br>${tip.description}<br> insendt af ${tip.author}`)
+    .bindPopup(`<b>${category}</b><br>${description}<br> Insendt af ${author}`)
     .openPopup();
   console.log(currentMarker.getLatLng());
 

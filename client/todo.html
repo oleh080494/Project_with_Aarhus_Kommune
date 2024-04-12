@@ -53,12 +53,21 @@
             <span class="close">&times;</span>
             <p>Tilføj et Borgertip</p>
             <div class="input-container">
-                <input type="text" id="category" placeholder="Emne">
+                <form>
+                    <label for="emner">Emne: </label>
+                    <select name="emner" id="category">
+                        <option value="lys">Lys</option>
+                        <option value="hul">Hul</option>
+                        <option value="fortov">Fortov</option>
+                        <option value="park">Park</option>
+                        <option value="andet">Andet</option>
+                    </select>
+                </form>
                 <p>Oprettet af:</p>
                 <input type="text" id="author" placeholder="Navn">
             </div>
             <textarea id="description" placeholder="Beskrivelse"></textarea>
-            <button type="button" class="btn btn-success" id="addButton">Tilføj borgertip</button>
+            <button id="addButton">Tilføj Borgertip</button>
         </div>
 
 
