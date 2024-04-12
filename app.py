@@ -158,7 +158,7 @@ def post_tip():
         new_id = tip_list[-1]["id"] + 1
     
     tip_list.append({"id": new_id, "category": category, "author":author, "description": description, "date":currentDate, "long":longtitude, "lat":latitude})
-    print("id: " + str(new_id))
+    print({"id": new_id, "category": category, "author":author, "description": description, "date":currentDate, "long":longtitude, "lat":latitude})
     return make_response(jsonify({"id": new_id, "category": category, "author":author, "description": description, "date":currentDate, "long":longtitude, "lat":latitude}), 200)
 
 """
