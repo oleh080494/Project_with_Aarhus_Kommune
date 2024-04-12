@@ -106,8 +106,13 @@ button {
 }
 
 #sidebar {
-    height: 85vh;
+    height: 100vh;
     
+}
+
+#topbar{
+    height: 10vh;
+    background-color: blue;
 }
 
 
