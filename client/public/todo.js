@@ -24,10 +24,8 @@ L.tileLayer(
 let marker = L.marker([56.16265242067542, 10.147376098763688]).addTo(map);
 marker.bindPopup("<b>Borgertip</b><br>Her er der et kæmpe hul i vejen");
 
-
-placeTipsOnMap()
-generateTipList()
-
+placeTipsOnMap();
+generateTipList();
 
 function onMapClick(e) {
   modal.style.display = "block";
@@ -96,46 +94,44 @@ async function postTipToServer(data = {}) {
   return await response.json();
 }
 
-async function placeTipsOnMap(){
-  try{
-    let tips = await getTipsFromServer()
-    console.log(tips)
-    tips.forEach(tip => {
+async function placeTipsOnMap() {
+  try {
+    let tips = await getTipsFromServer();
+    console.log(tips);
+    tips.forEach((tip) => {
       let marker = L.marker([tip.lat, tip.long]).addTo(map);
-      text = `<b>${tip.category}</b><br>${tip.description}<br> insendt af ${tip.author}`
+      text = `<b>${tip.category}</b><br>${tip.description}<br> insendt af ${tip.author}`;
       marker.bindPopup(text);
-    })
-  }
-  catch(err){
-    console.log(err)
+    });
+  } catch (err) {
+    console.log(err);
   }
 }
 
-async function getTipsFromServer(){
-  const response = await fetch('/tips', {
-      method: "GET",
-      headers: {
-          'Accept': 'application/json'
-      }
-  })
+async function getTipsFromServer() {
+  const response = await fetch("/tips", {
+    method: "GET",
+    headers: {
+      Accept: "application/json",
+    },
+  });
   //We add this additional fail condition to capture connection issues
   if (!response.ok) {
-      throw new Error(`Connection failed with status code ${response.status}`)
+    throw new Error(`Connection failed with status code ${response.status}`);
   }
-  return await response.json()
+  return await response.json();
 }
 
-async function generateTipList(){
-    let tips = await getTipsFromServer()
-    let tipsList = document.getElementById("tipsList")
-    tips.forEach(tip => {
-        let tipItem = document.createElement("li");
-        tipItem.classList.add("tip");
-        console.log("Added list item");
-        tipsList.appendChild(tipItem);
-    })
+async function generateTipList() {
+  let tips = await getTipsFromServer();
+  let tipsList = document.getElementById("tipsList");
+  tips.forEach((tip) => {
+    let tipItem = document.createElement("li");
+    tipItem.classList.add("tip");
+    console.log("Added list item");
+    tipsList.appendChild(tipItem);
+  });
 }
-
 
 map.on("click", onMapClick);
 
@@ -147,9 +143,12 @@ var btn = document.getElementById("myBtn");
 
 // Get the <span> element that closes the modal
 var span = document.getElementsByClassName("close")[0];
-
+var cancel = document.getElementById("cancelButton");
 // When the user clicks on <span> (x), close the modal
 span.onclick = function () {
+  modal.style.display = "none";
+};
+cancel.onclick = function () {
   modal.style.display = "none";
 };
 
@@ -159,5 +158,3 @@ window.onclick = function (event) {
     modal.style.display = "none";
   }
 };
-
-
