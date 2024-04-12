@@ -6,6 +6,7 @@ body {
 .input-container {
   display: flex;
   justify-content: space-between;
+  padding: 10px;
 }
 
 input[type="text"] {
@@ -36,6 +37,16 @@ button {
   width: 50vw;
 }
 
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modal-title {
+    margin: 0; /* Remove default margin */
+}
+
 /* The Modal (background) */
 .modal {
   display: none; /* Hidden by default */
@@ -53,7 +64,8 @@ button {
 /* Modal Content/Box */
 .modal-content {
   background-color: #fefefeac;
-  padding: 20px;
+  padding-left: 20px;
+  padding-right: 20px;
   border: 1px solid #888;
   max-width: 50%; /* Set maximum width to prevent stretching on larger screens */
   position: absolute; /* Position absolute to keep it within the parent container */
@@ -69,6 +81,7 @@ button {
   float: right;
   font-size: 28px;
   font-weight: bold;
+  margin: 0;
 }
 
 .close:hover,
