@@ -61,6 +61,9 @@ addButton.addEventListener("click", function () {
   document.getElementById("category").value = "";
   document.getElementById("description").value = "";
   document.getElementById("author").value = "";
+
+  //Updates the tip list
+  generateTipList();
 });
 
 async function addNewTip(category, description, author, lat, lng) {
@@ -123,11 +126,14 @@ async function getTipsFromServer() {
 }
 
 async function generateTipList() {
+
   let tips = await getTipsFromServer();
   let tipsList = document.getElementById("tipsList");
+  tipsList.innerHTML = "";
   tips.forEach((tip) => {
     let tipItem = document.createElement("li");
     tipItem.classList.add("tip");
+    tipItem.innerHTML = `<b>${tip.category}</b><b>${tip.description}<b>Insendt af ${tip.author}`;
     console.log("Added list item");
     tipsList.appendChild(tipItem);
   });
