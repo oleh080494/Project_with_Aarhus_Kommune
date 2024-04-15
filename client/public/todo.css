@@ -21,7 +21,7 @@ input[type="text"] {
   width: calc(40% - 15px); /* 50% width minus padding and margin */
 }
 
-textarea {
+#description {
   width: calc(100% - 20px); /* 100% width minus padding */
   height: 100px; /* Adjust height as needed */
   padding: 10px;
@@ -29,6 +29,7 @@ textarea {
   margin-top: 10px;
   margin-bottom: 10px;
 }
+
 
 button {
   padding: 5px;
@@ -118,9 +119,11 @@ button {
 
 .tip {
   border: 1px black;
-  background-color: #888;
-  height: 40px;
+  background-color: #cfcfcf;
+  height: 30px;
   margin: 5px;
+  overflow: auto;
+  word-break: break-all;
 }
 
 #sidebar {
@@ -131,3 +134,13 @@ button {
   height: 10vh;
   background-color: blue;
 }
+
+.markerDescription {
+    word-break: break-all;
+}
+
+
+#test1{
+    width: 400px;
+}
+
