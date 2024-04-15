@@ -103,7 +103,29 @@ async function placeTipsOnMap() {
     console.log(tips);
     tips.forEach((tip) => {
       let marker = L.marker([tip.lat, tip.long]).addTo(map);
-      text = `<b>${tip.category}</b><br>${tip.description}<br> insendt af ${tip.author}`;
+
+
+
+      text = `<b>${tip.category}</b><br class="markerDescription">${tip.description}</br> insendt af ${tip.author}`;
+
+      /*
+      text = `<div class="container-fluid">
+      <div class="row">
+          <div class="col-6" id="test1">
+              <div class="row">
+                  <p>hej</p>
+              </div>
+          </div>
+          <div class="col-6" id="test2">
+              <div class="row">
+                  <p>farvel</p>
+              </div>
+          </div>
+      </div>
+  </div>`;
+      */
+
+
       marker.bindPopup(text);
     });
   } catch (err) {
@@ -124,7 +146,7 @@ async function getTipsFromServer() {
   }
   return await response.json();
 }
-
+/*
 async function generateTipList() {
 
   let tips = await getTipsFromServer();
@@ -138,6 +160,41 @@ async function generateTipList() {
     tipsList.appendChild(tipItem);
   });
 }
+*/
+
+async function generateTipList() {
+
+  let tips = await getTipsFromServer();
+  let tipsList = document.getElementById("tipsList");
+  tipsList.innerHTML = "";
+  tips.forEach((tip) => {
+    let tipItem = document.createElement("li");
+    tipItem.classList.add("tip");
+    tipItem.style.height = "30px";
+
+    let categorySpan = document.createElement("span");
+    categorySpan.classList.add("category");
+    categorySpan.textContent = tip.category;
+    tipItem.appendChild(categorySpan);
+
+    let detailsDiv = document.createElement("div");
+    detailsDiv.classList.add("details");
+    detailsDiv.style.display = "none";
+    detailsDiv.innerHTML = `<b>${tip.description}<b> - Insendt af ${tip.author}`;
+    tipItem.appendChild(detailsDiv);
+
+    tipItem.addEventListener("click", function () {
+      detailsDiv.style.display = detailsDiv.style.display == "none" ? "block" : "none";
+      tipItem.style.height = tipItem.style.height == "30px" ? "70px" : "30px";
+
+    });
+
+    console.log("Added list item");
+    tipsList.appendChild(tipItem);
+  });
+}
+
+
 
 map.on("click", onMapClick);
 
