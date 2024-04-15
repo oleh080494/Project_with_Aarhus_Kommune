@@ -21,7 +21,16 @@ L.tileLayer(
   }
 ).addTo(map);
 
-let marker = L.marker([56.16265242067542, 10.147376098763688]).addTo(map);
+var customIcon = L.icon({
+  iconUrl: "/static/images/aflyst.png", // Path to your custom PNG image
+  iconSize: [35, 40], // Size of the image
+  iconAnchor: [22, 94], // Point of the icon which will correspond to marker's location
+  popupAnchor: [-3, -76], // Point from which the popup should open relative to the iconAnchor
+});
+
+let marker = L.marker([56.16265242067542, 10.147376098763688], {
+  icon: customIcon,
+}).addTo(map);
 marker.bindPopup("<b>Borgertip</b><br>Her er der et kæmpe hul i vejen");
 
 placeTipsOnMap();
@@ -126,7 +135,6 @@ async function getTipsFromServer() {
 }
 
 async function generateTipList() {
-
   let tips = await getTipsFromServer();
   let tipsList = document.getElementById("tipsList");
   tipsList.innerHTML = "";
