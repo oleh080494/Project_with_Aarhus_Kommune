@@ -5,8 +5,14 @@ body {
 
 .input-container {
   display: flex;
-  justify-content: space-between;
-  padding: 10px;
+  justify-content: left;
+  padding-top: 10px;
+  padding-bottom: 10px;
+  align-items: center;
+}
+
+#author {
+    margin-right: 20px;
 }
 
 input[type="text"] {
