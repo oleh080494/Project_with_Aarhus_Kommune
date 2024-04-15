@@ -110,12 +110,13 @@ async function placeTipsOnMap() {
   try {
     let tips = await getTipsFromServer();
     console.log(tips);
-    tips.forEach((tip) => {
-      let marker = L.marker([tip.lat, tip.long]).addTo(map);
+    tips[0].forEach((tip) => {
+      let list = tip["list"]
+      let marker = L.marker([list[0].lat, list[0].long]).addTo(map);
 
 
 
-      text = `<b>${tip.category}</b><br class="markerDescription">${tip.description}</br> insendt af ${tip.author}`;
+      text = `<b>${list[0].category}</b><br class="markerDescription">${list[0].description}</br> insendt af ${list[0].author}`;
 
       /*
       text = `<div class="container-fluid">
@@ -173,22 +174,27 @@ async function generateTipList() {
 async function generateTipList() {
 
   let tips = await getTipsFromServer();
+  
+  console.log(tips)
   let tipsList = document.getElementById("tipsList");
   tipsList.innerHTML = "";
-  tips.forEach((tip) => {
+  console.log(tips)
+  tips[0].forEach((tip) => {
+    console.log(tip)
+    let list = tip["list"]
     let tipItem = document.createElement("li");
     tipItem.classList.add("tip");
     tipItem.style.height = "30px";
 
     let categorySpan = document.createElement("span");
     categorySpan.classList.add("category");
-    categorySpan.textContent = tip.category;
+    categorySpan.textContent = list[0].category;
     tipItem.appendChild(categorySpan);
 
     let detailsDiv = document.createElement("div");
     detailsDiv.classList.add("details");
     detailsDiv.style.display = "none";
-    detailsDiv.innerHTML = `<b>${tip.description}<b> - Insendt af ${tip.author}`;
+    detailsDiv.innerHTML = `<b>${list[0].description}<b> - Insendt af ${list[0].author}`;
     tipItem.appendChild(detailsDiv);
 
     tipItem.addEventListener("click", function () {
