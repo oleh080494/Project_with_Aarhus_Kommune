@@ -26,12 +26,22 @@
             </div>
             <div class="col-6" id="list-container">
                 <div class="row">
-                    <div class="col-2" id="sidebar" style="background-color: grey;">
+                    <div class="col-2" id="sidebar" style="background-color: lightgrey;" >
                         <p>billeder her</p>
                     </div>
                     <div class="col-10" id="listArea">
                         <div class="row">
-                            <p>RANGERE | OPRETTELSESDATO | ID</p>
+                            <div class="sort-bar">
+                                <div class="sort-options">
+                                    <button id="sortByRank">Rangering</button>
+                                    <button id="sortByDate">Oprettelsesdato</button>
+                                    <button id="sortByID">ID</button>
+                                    <button id="sortByTitle">Titel</button>
+                                    <button id="sortByCloseTo">Adresse</button>
+                                    <button id="sortByStatus">Status</button>
+                                    <button id="sortByTildelt">Tildelt</button>
+                                </div>
+                            </div>
                         </div>
                         <div class="row">
                             <ul class="tip-list" id="tipsList"></ul>

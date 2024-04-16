@@ -49,6 +49,28 @@ input[type="text"] {
   margin-bottom: 10px;
 }
 
+.sort-bar {
+    padding: 10px;
+    background-color: lightgrey;
+}
+
+.sort-options {
+    display: flex;
+    justify-content: left;
+}
+
+.sort-options button {
+    font-size: small;
+    color: black;
+    background-color: lightgrey;
+    border: none;
+    padding: 5px 5px;
+    margin: 0 0px;
+    cursor: pointer;
+    border-radius: 4px;
+    outline: none;
+}
+
 
 button {
   padding: 5px;
@@ -151,6 +173,8 @@ button {
 
 #sidebar {
   height: 93vh;
+  border-right: solid grey;
+
 }
 
 #topbar {
