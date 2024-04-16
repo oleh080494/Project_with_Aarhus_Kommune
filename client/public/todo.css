@@ -3,6 +3,24 @@ body {
   font-family: Verdana, Geneva, Tahoma, sans-serif;
 }
 
+
+.top-bar {
+    background: linear-gradient(to bottom, #007bff, #0b48a7);
+    height: 7vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: white;
+    padding: 0 20px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.company-name {
+    font-size: 18px;
+    font-weight: bold;
+}
+
 .input-container {
   display: flex;
   justify-content: left;
@@ -40,7 +58,7 @@ button {
 #map {
   position: absolute;
   right: 0px;
-  height: 100vh;
+  height: 93vh;
   width: 50vw;
 }
 
@@ -110,11 +128,11 @@ button {
 #tipsList {
   overflow-y: scroll;
   list-style-type: none;
-  height: 93vh;
+  height: 87vh;
 }
 
 #map-container {
-  height: 100vh;
+  height: 93vh;
 }
 
 .tip {
@@ -126,12 +144,16 @@ button {
   word-break: break-all;
 }
 
+#listArea {
+    height: 93vh;
+}
+
 #sidebar {
-  height: 100vh;
+  height: 93vh;
 }
 
 #topbar {
-  height: 10vh;
+  height: 7vh;
   background-color: blue;
 }
 
