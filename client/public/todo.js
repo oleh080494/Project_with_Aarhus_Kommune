@@ -127,21 +127,23 @@ async function placeTipsOnMap() {
     tips[0].forEach((tip) => {
       let list = tip["list"];
       let status = tip["status"];
+      text = `<b>${list[0].category}</b><br class="markerDescription">${list[0].description}</br> insendt af ${list[0].author}`;
       if (status == "startet") {
         let marker = L.marker([list[0].lat, list[0].long], {
           icon: startetMarker,
         }).addTo(map);
+        marker.bindPopup(text);
       } else if (status == "uplanlagt") {
         let marker = L.marker([list[0].lat, list[0].long], {
           icon: uplanlagtMarker,
         }).addTo(map);
+        marker.bindPopup(text);
       } else {
         let marker = L.marker([list[0].lat, list[0].long], {
           icon: godkendtMarker,
         }).addTo(map);
+        marker.bindPopup(text);
       }
-
-      text = `<b>${list[0].category}</b><br class="markerDescription">${list[0].description}</br> insendt af ${list[0].author}`;
 
       /*
       text = `<div class="container-fluid">
@@ -159,8 +161,6 @@ async function placeTipsOnMap() {
       </div>
   </div>`;
       */
-
-      marker.bindPopup(text);
     });
   } catch (err) {
     console.log(err);
