@@ -47,8 +47,13 @@ let marker = L.marker([56.16265242067542, 10.147376098763688], {
 }).addTo(map);
 marker.bindPopup("<b>Borgertip</b><br>Her er der et kæmpe hul i vejen");
 
-placeTipsOnMap();
+groupTipsOnMap(500);
 generateTipList();
+
+async function loadMap(){
+  data = await getTipsFromServer("/tips")
+  placeTipsOnMap(data);
+}
 
 function onMapClick(e) {
   modal.style.display = "block";
@@ -89,16 +94,17 @@ addButton.addEventListener("click", function () {
   generateTipList();
 });
 
-async function addNewTip(category, description, author, lat, lng) {
+async function addNewTip(category, description, author, lat, long) {
   try {
     let tipReturned = await postTipToServer({
+      status: "unplanned",
       category: category,
       description: description,
       author: author,
       lat: lat,
-      lng: lng,
+      long: long
     });
-    appendTipToList(tipReturned);
+    console.log(tipReturned)
   } catch (err) {
     console.log(err);
   }
@@ -120,7 +126,7 @@ async function postTipToServer(data = {}) {
   return await response.json();
 }
 
-async function placeTipsOnMap() {
+async function placeTipsOnMap(tipList) {
   try {
     let tips = await getTipsFromServer();
     console.log(tips);
@@ -167,8 +173,8 @@ async function placeTipsOnMap() {
   }
 }
 
-async function getTipsFromServer() {
-  const response = await fetch("/tips", {
+async function getTipsFromServer(url) {
+  const response = await fetch(url, {
     method: "GET",
     headers: {
       Accept: "application/json",
@@ -178,8 +184,11 @@ async function getTipsFromServer() {
   if (!response.ok) {
     throw new Error(`Connection failed with status code ${response.status}`);
   }
-  return await response.json();
+  let data = await response.json(); 
+  return data[0];
 }
+
+
 /*
 async function generateTipList() {
   let tips = await getTipsFromServer();
@@ -195,16 +204,22 @@ async function generateTipList() {
 }
 */
 
-async function generateTipList() {
-  let tips = await getTipsFromServer();
+async function groupTipsOnMap(dist){
+  data = await getTipsFromServer("/tips/group/" + dist.toString())
+  placeTipsOnMap(data)
 
-  console.log(tips);
+}
+
+async function generateTipList() {
+
+  let tips = await getTipsFromServer("/tips");
+  
+  console.log(tips)
   let tipsList = document.getElementById("tipsList");
   tipsList.innerHTML = "";
-  console.log(tips);
-  tips[0].forEach((tip) => {
-    console.log(tip);
-    let list = tip["list"];
+  console.log(tips)
+  tips.forEach((tip) => {
+    let list = tip["list"]
     let tipItem = document.createElement("li");
     tipItem.classList.add("tip");
     tipItem.style.height = "30px";
@@ -226,7 +241,6 @@ async function generateTipList() {
       tipItem.style.height = tipItem.style.height == "30px" ? "200px" : "30px";
     });
 
-    console.log("Added list item");
     tipsList.appendChild(tipItem);
   });
 }
