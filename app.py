@@ -144,6 +144,7 @@ class Tip:
 
 for tip in data_list:
         t = Tip(tip["category"])
+        t.set_status("startet")
         t.add_tip(tip)
         tip_list.append(t)
 
