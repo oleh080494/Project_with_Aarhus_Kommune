@@ -56,7 +56,7 @@ input[type="text"] {
 
 .sort-options {
     display: flex;
-    justify-content: left;
+    justify-content: center ;
 }
 
 .sort-options button {
@@ -64,11 +64,33 @@ input[type="text"] {
     color: black;
     background-color: lightgrey;
     border: none;
-    padding: 5px 5px;
-    margin: 0 0px;
+    padding: 0px 0;
+    margin: 0 58px;
     cursor: pointer;
     border-radius: 4px;
     outline: none;
+    height: auto;
+    width: auto;
+}
+
+.sort-options #sortByRank { 
+    margin-left: 5px;
+}
+.sort-options #sortByStatus { 
+    margin-right: 10px;
+}
+
+
+.sort-options button span {
+    display: inline-block;
+    color: black;
+    padding: 5px 0px;
+    margin: 0 0px;
+    border-radius: 2px;
+}
+
+.sort-options button span:hover {
+    color: grey;
 }
 
 
@@ -152,6 +174,7 @@ button {
   overflow-y: scroll;
   list-style-type: none;
   height: 87vh;
+  padding: 0;
 }
 
 #map-container {
@@ -173,7 +196,7 @@ button {
 
 #sidebar {
   height: 93vh;
-  border-right: solid grey;
+  border-right: 1px solid grey;
 
 }
 
