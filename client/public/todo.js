@@ -97,7 +97,7 @@ addButton.addEventListener("click", function () {
 async function addNewTip(category, description, author, lat, long) {
   try {
     let tipReturned = await postTipToServer({
-      status: "unplanned",
+      status: "uplanlagt",
       category: category,
       description: description,
       author: author,
@@ -128,13 +128,13 @@ async function postTipToServer(data = {}) {
 
 async function placeTipsOnMap(tipList) {
   try {
-    let tips = await getTipsFromServer();
-    console.log(tips);
-    tips[0].forEach((tip) => {
+    tipList.forEach((tip) => {
       let list = tip["list"];
-      let status = tip["status"];
+      let status = list[0].status;
       text = `<b>${list[0].category}</b><br class="markerDescription">${list[0].description}</br> insendt af ${list[0].author}`;
+      console.log(status)
       if (status == "startet") {
+        
         let marker = L.marker([list[0].lat, list[0].long], {
           icon: startetMarker,
         }).addTo(map);
