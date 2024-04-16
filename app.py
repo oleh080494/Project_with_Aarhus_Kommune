@@ -5,6 +5,7 @@ from flask import send_from_directory
 from flask import render_template
 from flask import request
 from flask import make_response, jsonify
+import json
 
 from datetime import date
 import random,time
@@ -13,57 +14,57 @@ import random,time
 clientDir = Path('client/')
 staticDir = Path('client/public/')
 
-tip_list = [
-    {"id": 1, "category": "road", "author": "Hans Jensen", "description": "Cracks on the pavement causing hazard", "date": "09-01-2024", "long": 10.22408646916821, "lat": 56.14284436612365},
-    {"id": 2, "category": "hole", "author": "Mette Olsen", "description": "Numerous potholes on the road", "date": "15-02-2023", "long": 10.167064242013194, "lat": 56.14618910192493},
-    {"id": 3, "category": "light", "author": "Peter Jensen", "description": "Street lights flickering at night", "date": "03-07-2022", "long": 10.246482679025124, "lat": 56.15530379890539},
-    {"id": 4, "category": "hole", "author": "Else Hansen", "description": "Numerous potholes on the road", "date": "16-09-2022", "long": 10.216819448854248, "lat": 56.139840022080074},
-    {"id": 5, "category": "traffic", "author": "Karen Christensen", "description": "Traffic lights not functioning properly", "date": "02-06-2023", "long": 10.161700090458604, "lat": 56.134848218715104},
-    {"id": 6, "category": "sidewalk", "author": "Hans Madsen", "description": "Damaged sidewalk posing tripping risk", "date": "08-11-2023", "long": 10.233863862858453, "lat": 56.16758989132082},
-    {"id": 7, "category": "park", "author": "Pernille Nielsen", "description": "Overgrown vegetation in the park", "date": "26-09-2023", "long": 10.167207669243738, "lat": 56.13548890543957},
-    {"id": 8, "category": "light", "author": "Karen Jensen", "description": "Street lights flickering at night", "date": "17-11-2022", "long": 10.182689071058497, "lat": 56.14360111342151},
-    {"id": 9, "category": "road", "author": "Pernille Nielsen", "description": "Cracks on the pavement causing hazard", "date": "19-10-2022", "long": 10.155722169827847, "lat": 56.14769235298683},
-    {"id": 10, "category": "traffic", "author": "Niels Jensen", "description": "Traffic lights not functioning properly", "date": "18-01-2024", "long": 10.223556907309916, "lat": 56.15384657460169},
-    {"id": 11, "category": "hole", "author": "Hans Nielsen", "description": "Numerous potholes on the road", "date": "28-05-2022", "long": 10.18645082821683, "lat": 56.164125773344875},
-    {"id": 12, "category": "park", "author": "Jørgen Pedersen", "description": "Overgrown vegetation in the park", "date": "04-02-2024", "long": 10.183363829265363, "lat": 56.16167293528593},
-    {"id": 13, "category": "light", "author": "Peter Christensen", "description": "Street lights flickering at night", "date": "28-06-2022", "long": 10.21365417545912, "lat": 56.15274495632079},
-    {"id": 14, "category": "road", "author": "Hans Madsen", "description": "Cracks on the pavement causing hazard", "date": "02-06-2022", "long": 10.207202080188877, "lat": 56.1535031609728},
-    {"id": 15, "category": "hole", "author": "Else Christensen", "description": "Numerous potholes on the road", "date": "11-03-2023", "long": 10.223690747221052, "lat": 56.149293002779665},
-    {"id": 16, "category": "traffic", "author": "Hans Olsen", "description": "Traffic lights not functioning properly", "date": "01-10-2022", "long": 10.217312543361685, "lat": 56.14862268434428},
-    {"id": 17, "category": "sidewalk", "author": "Pernille Jensen", "description": "Damaged sidewalk posing tripping risk", "date": "05-12-2022", "long": 10.227295833449294, "lat": 56.15635846712843},
-    {"id": 18, "category": "park", "author": "Else Jensen", "description": "Overgrown vegetation in the park", "date": "27-07-2023", "long": 10.233535319860876, "lat": 56.16611545575656},
-    {"id": 19, "category": "light", "author": "Lars Madsen", "description": "Street lights flickering at night", "date": "05-11-2022", "long": 10.18417522578784, "lat": 56.154491728692196},
-    {"id": 20, "category": "road", "author": "Else Nielsen", "description": "Cracks on the pavement causing hazard", "date": "13-03-2024", "long": 10.224159120717793, "lat": 56.16572878763494},
-    {"id": 21, "category": "hole", "author": "Pernille Nielsen", "description": "Numerous potholes on the road", "date": "14-01-2024", "long": 10.21668715624333, "lat": 56.142668296648036},
-    {"id": 22, "category": "park", "author": "Jørgen Hansen", "description": "Overgrown vegetation in the park", "date": "20-06-2023", "long": 10.232370862101644, "lat": 56.147857137018446},
-    {"id": 23, "category": "light", "author": "Niels Jensen", "description": "Street lights flickering at night", "date": "21-03-2024", "long": 10.244451791183778, "lat": 56.16317921564044},
-    {"id": 24, "category": "road", "author": "Karen Jensen", "description": "Cracks on the pavement causing hazard", "date": "16-07-2023", "long": 10.206000249791195, "lat": 56.15488018053959},
-    {"id": 25, "category": "traffic", "author": "Lars Hansen", "description": "Traffic lights not functioning properly", "date": "20-12-2023", "long": 10.190446648951463, "lat": 56.158623142104784},
-    {"id": 26, "category": "sidewalk", "author": "Niels Madsen", "description": "Damaged sidewalk posing tripping risk", "date": "01-01-2024", "long": 10.157140586137524, "lat": 56.163108190310775},
-    {"id": 27, "category": "hole", "author": "Jørgen Olsen", "description": "Numerous potholes on the road", "date": "25-04-2022", "long": 10.229582494458416, "lat": 56.13815622478691},
-    {"id": 28, "category": "park", "author": "Mette Madsen", "description": "Overgrown vegetation in the park", "date": "27-12-2023", "long": 10.2013146802631, "lat": 56.15518806395329},
-    {"id": 29, "category": "light", "author": "Hans Nielsen", "description": "Street lights flickering at night", "date": "20-06-2022", "long": 10.239624258574163, "lat": 56.140530635510595},
-    {"id": 30, "category": "road", "author": "Else Christensen", "description": "Cracks on the pavement causing hazard", "date": "03-09-2023", "long": 10.183731654621202, "lat": 56.16071689062872},
-    {"id": 31, "category": "hole", "author": "Jørgen Jensen", "description": "Numerous potholes on the road", "date": "09-12-2023", "long": 10.177063301492675, "lat": 56.14502207518125},
-    {"id": 32, "category": "traffic", "author": "Karen Nielsen", "description": "Traffic lights not functioning properly", "date": "22-10-2022", "long": 10.182869499165943, "lat": 56.15123338431891},
-    {"id": 33, "category": "sidewalk", "author": "Niels Hansen", "description": "Damaged sidewalk posing tripping risk", "date": "13-06-2023", "long": 10.202240947191547, "lat": 56.15426286230858},
-    {"id": 34, "category": "park", "author": "Lars Pedersen", "description": "Overgrown vegetation in the park", "date": "28-06-2023", "long": 10.204727020081413, "lat": 56.149500702936204},
-    {"id": 35, "category": "light", "author": "Else Madsen", "description": "Street lights flickering at night", "date": "09-03-2023", "long": 10.174745303689664, "lat": 56.16101511272968},
-    {"id": 36, "category": "road", "author": "Jørgen Christensen", "description": "Cracks on the pavement causing hazard", "date": "28-11-2022", "long": 10.19472554074842, "lat": 56.15854216053689},
-    {"id": 37, "category": "hole", "author": "Else Madsen", "description": "Numerous potholes on the road", "date": "10-08-2023", "long": 10.243013389689774, "lat": 56.16569718563099},
-    {"id": 38, "category": "park", "author": "Hans Jensen", "description": "Overgrown vegetation in the park", "date": "15-10-2023", "long": 10.207665024778468, "lat": 56.14822615619695},
-    {"id": 39, "category": "light", "author": "Mette Nielsen", "description": "Street lights flickering at night", "date": "22-01-2024", "long": 10.207925407059045, "lat": 56.14944871551053},
-    {"id": 40, "category": "road", "author": "Niels Olsen", "description": "Cracks on the pavement causing hazard", "date": "10-02-2023", "long": 10.21070981814534, "lat": 56.143451932266534},
-    {"id": 41, "category": "hole", "author": "Karen Christensen", "description": "Numerous potholes on the road", "date": "05-04-2023", "long": 10.213978524276467, "lat": 56.14983554982827},
-    {"id": 42, "category": "park", "author": "Lars Hansen", "description": "Overgrown vegetation in the park", "date": "14-03-2023", "long": 10.166805445436507, "lat": 56.15329674898875},
-    {"id": 43, "category": "light", "author": "Hans Madsen", "description": "Street lights flickering at night", "date": "29-11-2022", "long": 10.182345007947363, "lat": 56.151526342238065},
-    {"id": 44, "category": "road", "author": "Mette Madsen", "description": "Cracks on the pavement causing hazard", "date": "20-11-2022", "long": 10.219882268089406, "lat": 56.14561260017315},
-    {"id": 45, "category": "hole", "author": "Karen Christensen", "description": "Numerous potholes on the road", "date": "05-02-2023", "long": 10.206978429785828, "lat": 56.15435095072653},
-    {"id": 46, "category": "park", "author": "Hans Christensen", "description": "Overgrown vegetation in the park", "date": "13-10-2023", "long": 10.236414772348326, "lat": 56.14464526300905},
-    {"id": 47, "category": "light", "author": "Niels Christensen", "description": "Street lights flickering at night", "date": "25-06-2022", "long": 10.178858696209085, "lat": 56.15589644857632},
-    {"id": 48, "category": "road", "author": "Else Madsen", "description": "Cracks on the pavement causing hazard", "date": "15-04-2023", "long": 10.197389928176712, "lat": 56.15510017124011},
-    {"id": 49, "category": "hole", "author": "Karen Olsen", "description": "Numerous potholes on the road", "date": "18-06-2023", "long": 10.219139365723616, "lat": 56.14089816135615},
-    {"id": 50, "category": "park", "author": "Jørgen Jensen", "description": "Overgrown vegetation in the park", "date": "12-08-2023", "long": 10.198064862282618, "lat": 56.15072711165545},
+data_list = [
+    {"id": 1,  "category": "road", "author": "Hans Jensen", "description": "Cracks on the pavement causing hazard", "date": "09-01-2024", "long": 10.22408646916821, "lat": 56.14284436612365},
+    {"id": 2,  "category": "hole", "author": "Mette Olsen", "description": "Numerous potholes on the road", "date": "15-02-2023", "long": 10.167064242013194, "lat": 56.14618910192493},
+    {"id": 3,  "category": "light", "author": "Peter Jensen", "description": "Street lights flickering at night", "date": "03-07-2022", "long": 10.246482679025124, "lat": 56.15530379890539},
+    {"id": 4,  "category": "hole", "author": "Else Hansen", "description": "Numerous potholes on the road", "date": "16-09-2022", "long": 10.216819448854248, "lat": 56.139840022080074},
+    {"id": 5,  "category": "traffic", "author": "Karen Christensen", "description": "Traffic lights not functioning properly", "date": "02-06-2023", "long": 10.161700090458604, "lat": 56.134848218715104},
+    {"id": 6,  "category": "sidewalk", "author": "Hans Madsen", "description": "Damaged sidewalk posing tripping risk", "date": "08-11-2023", "long": 10.233863862858453, "lat": 56.16758989132082},
+    {"id": 7,  "category": "park", "author": "Pernille Nielsen", "description": "Overgrown vegetation in the park", "date": "26-09-2023", "long": 10.167207669243738, "lat": 56.13548890543957},
+    {"id": 8,  "category": "light", "author": "Karen Jensen", "description": "Street lights flickering at night", "date": "17-11-2022", "long": 10.182689071058497, "lat": 56.14360111342151},
+    {"id": 9,  "category": "road", "author": "Pernille Nielsen", "description": "Cracks on the pavement causing hazard", "date": "19-10-2022", "long": 10.155722169827847, "lat": 56.14769235298683},
+    {"id": 10,  "category": "traffic", "author": "Niels Jensen", "description": "Traffic lights not functioning properly", "date": "18-01-2024", "long": 10.223556907309916, "lat": 56.15384657460169},
+    {"id": 11,  "category": "hole", "author": "Hans Nielsen", "description": "Numerous potholes on the road", "date": "28-05-2022", "long": 10.18645082821683, "lat": 56.164125773344875},
+    {"id": 12,  "category": "park", "author": "Jørgen Pedersen", "description": "Overgrown vegetation in the park", "date": "04-02-2024", "long": 10.183363829265363, "lat": 56.16167293528593},
+    {"id": 13,  "category": "light", "author": "Peter Christensen", "description": "Street lights flickering at night", "date": "28-06-2022", "long": 10.21365417545912, "lat": 56.15274495632079},
+    {"id": 14,  "category": "road", "author": "Hans Madsen", "description": "Cracks on the pavement causing hazard", "date": "02-06-2022", "long": 10.207202080188877, "lat": 56.1535031609728},
+    {"id": 15,  "category": "hole", "author": "Else Christensen", "description": "Numerous potholes on the road", "date": "11-03-2023", "long": 10.223690747221052, "lat": 56.149293002779665},
+    {"id": 16,  "category": "traffic", "author": "Hans Olsen", "description": "Traffic lights not functioning properly", "date": "01-10-2022", "long": 10.217312543361685, "lat": 56.14862268434428},
+    {"id": 17,  "category": "sidewalk", "author": "Pernille Jensen", "description": "Damaged sidewalk posing tripping risk", "date": "05-12-2022", "long": 10.227295833449294, "lat": 56.15635846712843},
+    {"id": 18,  "category": "park", "author": "Else Jensen", "description": "Overgrown vegetation in the park", "date": "27-07-2023", "long": 10.233535319860876, "lat": 56.16611545575656},
+    {"id": 19,  "category": "light", "author": "Lars Madsen", "description": "Street lights flickering at night", "date": "05-11-2022", "long": 10.18417522578784, "lat": 56.154491728692196},
+    {"id": 20,  "category": "road", "author": "Else Nielsen", "description": "Cracks on the pavement causing hazard", "date": "13-03-2024", "long": 10.224159120717793, "lat": 56.16572878763494},
+    {"id": 21,  "category": "hole", "author": "Pernille Nielsen", "description": "Numerous potholes on the road", "date": "14-01-2024", "long": 10.21668715624333, "lat": 56.142668296648036},
+    {"id": 22,  "category": "park", "author": "Jørgen Hansen", "description": "Overgrown vegetation in the park", "date": "20-06-2023", "long": 10.232370862101644, "lat": 56.147857137018446},
+    {"id": 23,  "category": "light", "author": "Niels Jensen", "description": "Street lights flickering at night", "date": "21-03-2024", "long": 10.244451791183778, "lat": 56.16317921564044},
+    {"id": 24,  "category": "road", "author": "Karen Jensen", "description": "Cracks on the pavement causing hazard", "date": "16-07-2023", "long": 10.206000249791195, "lat": 56.15488018053959},
+    {"id": 25,  "category": "traffic", "author": "Lars Hansen", "description": "Traffic lights not functioning properly", "date": "20-12-2023", "long": 10.190446648951463, "lat": 56.158623142104784},
+    {"id": 26,  "category": "sidewalk", "author": "Niels Madsen", "description": "Damaged sidewalk posing tripping risk", "date": "01-01-2024", "long": 10.157140586137524, "lat": 56.163108190310775},
+    {"id": 27,  "category": "hole", "author": "Jørgen Olsen", "description": "Numerous potholes on the road", "date": "25-04-2022", "long": 10.229582494458416, "lat": 56.13815622478691},
+    {"id": 28,  "category": "park", "author": "Mette Madsen", "description": "Overgrown vegetation in the park", "date": "27-12-2023", "long": 10.2013146802631, "lat": 56.15518806395329},
+    {"id": 29,  "category": "light", "author": "Hans Nielsen", "description": "Street lights flickering at night", "date": "20-06-2022", "long": 10.239624258574163, "lat": 56.140530635510595},
+    {"id": 30,  "category": "road", "author": "Else Christensen", "description": "Cracks on the pavement causing hazard", "date": "03-09-2023", "long": 10.183731654621202, "lat": 56.16071689062872},
+    {"id": 31,  "category": "hole", "author": "Jørgen Jensen", "description": "Numerous potholes on the road", "date": "09-12-2023", "long": 10.177063301492675, "lat": 56.14502207518125},
+    {"id": 32,  "category": "traffic", "author": "Karen Nielsen", "description": "Traffic lights not functioning properly", "date": "22-10-2022", "long": 10.182869499165943, "lat": 56.15123338431891},
+    {"id": 33,  "category": "sidewalk", "author": "Niels Hansen", "description": "Damaged sidewalk posing tripping risk", "date": "13-06-2023", "long": 10.202240947191547, "lat": 56.15426286230858},
+    {"id": 34,  "category": "park", "author": "Lars Pedersen", "description": "Overgrown vegetation in the park", "date": "28-06-2023", "long": 10.204727020081413, "lat": 56.149500702936204},
+    {"id": 35,  "category": "light", "author": "Else Madsen", "description": "Street lights flickering at night", "date": "09-03-2023", "long": 10.174745303689664, "lat": 56.16101511272968},
+    {"id": 36,  "category": "road", "author": "Jørgen Christensen", "description": "Cracks on the pavement causing hazard", "date": "28-11-2022", "long": 10.19472554074842, "lat": 56.15854216053689},
+    {"id": 37,  "category": "hole", "author": "Else Madsen", "description": "Numerous potholes on the road", "date": "10-08-2023", "long": 10.243013389689774, "lat": 56.16569718563099},
+    {"id": 38,  "category": "park", "author": "Hans Jensen", "description": "Overgrown vegetation in the park", "date": "15-10-2023", "long": 10.207665024778468, "lat": 56.14822615619695},
+    {"id": 39,  "category": "light", "author": "Mette Nielsen", "description": "Street lights flickering at night", "date": "22-01-2024", "long": 10.207925407059045, "lat": 56.14944871551053},
+    {"id": 40,  "category": "road", "author": "Niels Olsen", "description": "Cracks on the pavement causing hazard", "date": "10-02-2023", "long": 10.21070981814534, "lat": 56.143451932266534},
+    {"id": 41,  "category": "hole", "author": "Karen Christensen", "description": "Numerous potholes on the road", "date": "05-04-2023", "long": 10.213978524276467, "lat": 56.14983554982827},
+    {"id": 42,  "category": "park", "author": "Lars Hansen", "description": "Overgrown vegetation in the park", "date": "14-03-2023", "long": 10.166805445436507, "lat": 56.15329674898875},
+    {"id": 43,  "category": "light", "author": "Hans Madsen", "description": "Street lights flickering at night", "date": "29-11-2022", "long": 10.182345007947363, "lat": 56.151526342238065},
+    {"id": 44,  "category": "road", "author": "Mette Madsen", "description": "Cracks on the pavement causing hazard", "date": "20-11-2022", "long": 10.219882268089406, "lat": 56.14561260017315},
+    {"id": 45,  "category": "hole", "author": "Karen Christensen", "description": "Numerous potholes on the road", "date": "05-02-2023", "long": 10.206978429785828, "lat": 56.15435095072653},
+    {"id": 46,  "category": "park", "author": "Hans Christensen", "description": "Overgrown vegetation in the park", "date": "13-10-2023", "long": 10.236414772348326, "lat": 56.14464526300905},
+    {"id": 47,  "category": "light", "author": "Niels Christensen", "description": "Street lights flickering at night", "date": "25-06-2022", "long": 10.178858696209085, "lat": 56.15589644857632},
+    {"id": 48,  "category": "road", "author": "Else Madsen", "description": "Cracks on the pavement causing hazard", "date": "15-04-2023", "long": 10.197389928176712, "lat": 56.15510017124011},
+    {"id": 49,  "category": "hole", "author": "Karen Olsen", "description": "Numerous potholes on the road", "date": "18-06-2023", "long": 10.219139365723616, "lat": 56.14089816135615},
+    {"id": 50,  "category": "park", "author": "Jørgen Jensen", "description": "Overgrown vegetation in the park", "date": "12-08-2023", "long": 10.198064862282618, "lat": 56.15072711165545},
     {"id": 51, "category": "light", "author": "Else Christensen", "description": "Street lights flickering at night", "date": "10-06-2023", "long": 10.197207144398195, "lat": 56.14874763762364},
     {"id": 52, "category": "road", "author": "Lars Madsen", "description": "Cracks on the pavement causing hazard", "date": "27-12-2023", "long": 10.24040018353587, "lat": 56.14664704032413},
     {"id": 53, "category": "hole", "author": "Karen Madsen", "description": "Numerous potholes on the road", "date": "17-11-2022", "long": 10.238971863963285, "lat": 56.1493662229745},
@@ -116,7 +117,37 @@ tip_list = [
     {"id": 100, "category": "road", "author": "Niels Jensen", "description": "Cracks on the pavement causing hazard", "date": "14-05-2022", "long": 10.204774188587775, "lat": 56.147930002246194}
 ]
 
+tip_list = list()
 
+class Tip:
+    def __init__(self, category):
+        self.category = category
+        self.list = list()
+    
+    def add_tip(self, tip):
+        self.list.append(tip)
+
+    def set_status(self, status):
+        self.status = status
+
+    def to_dict(self):
+        return {
+            "category": self.category,
+            "tips": len(self.list),
+            "status": getattr(self, 'status', None),
+            "list": self.list
+        }
+
+    def __str__(self) -> str:
+        return f"{self.category} with: {len(self.list)}"
+
+
+for tip in data_list:
+        t = Tip(tip["category"])
+        t.add_tip(tip)
+        tip_list.append(t)
+
+tip_list[2].add_tip(data_list[2]) 
 
 
 
@@ -137,7 +168,10 @@ calling the server with GET on /todo should return all todos
 """
 @app.route("/tips", methods=["GET"])
 def get_tips():
-    return make_response(jsonify(tip_list), "200")
+
+    tip_dicts = [tip.to_dict() for tip in tip_list]
+
+    return make_response(jsonify(tip_dicts, "200"))
 
 """
 Post todo handler adds a todo to the list

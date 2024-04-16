@@ -21,7 +21,16 @@ L.tileLayer(
   }
 ).addTo(map);
 
-let marker = L.marker([56.16265242067542, 10.147376098763688]).addTo(map);
+var customIcon = L.icon({
+  iconUrl: "/static/images/aflyst.png", // Path to your custom PNG image
+  iconSize: [35, 40], // Size of the image
+  iconAnchor: [22, 94], // Point of the icon which will correspond to marker's location
+  popupAnchor: [-3, -76], // Point from which the popup should open relative to the iconAnchor
+});
+
+let marker = L.marker([56.16265242067542, 10.147376098763688], {
+  icon: customIcon,
+}).addTo(map);
 marker.bindPopup("<b>Borgertip</b><br>Her er der et kæmpe hul i vejen");
 
 placeTipsOnMap();
@@ -101,12 +110,13 @@ async function placeTipsOnMap() {
   try {
     let tips = await getTipsFromServer();
     console.log(tips);
-    tips.forEach((tip) => {
-      let marker = L.marker([tip.lat, tip.long]).addTo(map);
+    tips[0].forEach((tip) => {
+      let list = tip["list"]
+      let marker = L.marker([list[0].lat, list[0].long]).addTo(map);
 
 
 
-      text = `<b>${tip.category}</b><br class="markerDescription">${tip.description}</br> insendt af ${tip.author}`;
+      text = `<b>${list[0].category}</b><br class="markerDescription">${list[0].description}</br> insendt af ${list[0].author}`;
 
       /*
       text = `<div class="container-fluid">
@@ -148,7 +158,6 @@ async function getTipsFromServer() {
 }
 /*
 async function generateTipList() {
-
   let tips = await getTipsFromServer();
   let tipsList = document.getElementById("tipsList");
   tipsList.innerHTML = "";
@@ -165,22 +174,27 @@ async function generateTipList() {
 async function generateTipList() {
 
   let tips = await getTipsFromServer();
+  
+  console.log(tips)
   let tipsList = document.getElementById("tipsList");
   tipsList.innerHTML = "";
-  tips.forEach((tip) => {
+  console.log(tips)
+  tips[0].forEach((tip) => {
+    console.log(tip)
+    let list = tip["list"]
     let tipItem = document.createElement("li");
     tipItem.classList.add("tip");
     tipItem.style.height = "30px";
 
     let categorySpan = document.createElement("span");
     categorySpan.classList.add("category");
-    categorySpan.textContent = tip.category;
+    categorySpan.textContent = list[0].category;
     tipItem.appendChild(categorySpan);
 
     let detailsDiv = document.createElement("div");
     detailsDiv.classList.add("details");
     detailsDiv.style.display = "none";
-    detailsDiv.innerHTML = `<b>${tip.description}<b> - Insendt af ${tip.author}`;
+    detailsDiv.innerHTML = `<b>${list[0].description}<b> - Insendt af ${list[0].author}`;
     tipItem.appendChild(detailsDiv);
 
     tipItem.addEventListener("click", function () {
