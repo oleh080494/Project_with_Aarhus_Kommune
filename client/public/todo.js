@@ -21,15 +21,29 @@ L.tileLayer(
   }
 ).addTo(map);
 
-var customIcon = L.icon({
-  iconUrl: "/static/images/aflyst.png", // Path to your custom PNG image
+var startetMarker = L.icon({
+  iconUrl: "/static/images/startet.png", // Path to your custom PNG image
+  iconSize: [35, 40], // Size of the image
+  iconAnchor: [22, 94], // Point of the icon which will correspond to marker's location
+  popupAnchor: [-3, -76], // Point from which the popup should open relative to the iconAnchor
+});
+
+var uplanlagtMarker = L.icon({
+  iconUrl: "/static/images/uplanlagt.png", // Path to your custom PNG image
+  iconSize: [35, 40], // Size of the image
+  iconAnchor: [22, 94], // Point of the icon which will correspond to marker's location
+  popupAnchor: [-3, -76], // Point from which the popup should open relative to the iconAnchor
+});
+
+var godkendtMarker = L.icon({
+  iconUrl: "/static/images/godkendt.png", // Path to your custom PNG image
   iconSize: [35, 40], // Size of the image
   iconAnchor: [22, 94], // Point of the icon which will correspond to marker's location
   popupAnchor: [-3, -76], // Point from which the popup should open relative to the iconAnchor
 });
 
 let marker = L.marker([56.16265242067542, 10.147376098763688], {
-  icon: customIcon,
+  icon: godkendtMarker,
 }).addTo(map);
 marker.bindPopup("<b>Borgertip</b><br>Her er der et kæmpe hul i vejen");
 
@@ -111,10 +125,21 @@ async function placeTipsOnMap() {
     let tips = await getTipsFromServer();
     console.log(tips);
     tips[0].forEach((tip) => {
-      let list = tip["list"]
-      let marker = L.marker([list[0].lat, list[0].long]).addTo(map);
-
-
+      let list = tip["list"];
+      let status = tip["status"];
+      if (status == "startet") {
+        let marker = L.marker([list[0].lat, list[0].long], {
+          icon: startetMarker,
+        }).addTo(map);
+      } else if (status == "uplanlagt") {
+        let marker = L.marker([list[0].lat, list[0].long], {
+          icon: uplanlagtMarker,
+        }).addTo(map);
+      } else {
+        let marker = L.marker([list[0].lat, list[0].long], {
+          icon: godkendtMarker,
+        }).addTo(map);
+      }
 
       text = `<b>${list[0].category}</b><br class="markerDescription">${list[0].description}</br> insendt af ${list[0].author}`;
 
@@ -134,7 +159,6 @@ async function placeTipsOnMap() {
       </div>
   </div>`;
       */
-
 
       marker.bindPopup(text);
     });
@@ -172,16 +196,15 @@ async function generateTipList() {
 */
 
 async function generateTipList() {
-
   let tips = await getTipsFromServer();
-  
-  console.log(tips)
+
+  console.log(tips);
   let tipsList = document.getElementById("tipsList");
   tipsList.innerHTML = "";
-  console.log(tips)
+  console.log(tips);
   tips[0].forEach((tip) => {
-    console.log(tip)
-    let list = tip["list"]
+    console.log(tip);
+    let list = tip["list"];
     let tipItem = document.createElement("li");
     tipItem.classList.add("tip");
     tipItem.style.height = "30px";
@@ -198,17 +221,15 @@ async function generateTipList() {
     tipItem.appendChild(detailsDiv);
 
     tipItem.addEventListener("click", function () {
-      detailsDiv.style.display = detailsDiv.style.display == "none" ? "block" : "none";
+      detailsDiv.style.display =
+        detailsDiv.style.display == "none" ? "block" : "none";
       tipItem.style.height = tipItem.style.height == "30px" ? "70px" : "30px";
-
     });
 
     console.log("Added list item");
     tipsList.appendChild(tipItem);
   });
 }
-
-
 
 map.on("click", onMapClick);
 
