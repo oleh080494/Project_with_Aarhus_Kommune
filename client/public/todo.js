@@ -223,7 +223,7 @@ async function generateTipList() {
     tipItem.addEventListener("click", function () {
       detailsDiv.style.display =
         detailsDiv.style.display == "none" ? "block" : "none";
-      tipItem.style.height = tipItem.style.height == "30px" ? "70px" : "30px";
+      tipItem.style.height = tipItem.style.height == "30px" ? "200px" : "30px";
     });
 
     console.log("Added list item");
