@@ -24,21 +24,21 @@ L.tileLayer(
 var startetMarker = L.icon({
   iconUrl: "/static/images/startet.png", // Path to your custom PNG image
   iconSize: [35, 40], // Size of the image
-  iconAnchor: [22, 94], // Point of the icon which will correspond to marker's location
+  iconAnchor: [18, 40], // Point of the icon which will correspond to marker's location
   popupAnchor: [-3, -76], // Point from which the popup should open relative to the iconAnchor
 });
 
 var uplanlagtMarker = L.icon({
   iconUrl: "/static/images/uplanlagt.png", // Path to your custom PNG image
   iconSize: [35, 40], // Size of the image
-  iconAnchor: [22, 94], // Point of the icon which will correspond to marker's location
+  iconAnchor: [18, 40], // Point of the icon which will correspond to marker's location
   popupAnchor: [-3, -76], // Point from which the popup should open relative to the iconAnchor
 });
 
 var godkendtMarker = L.icon({
   iconUrl: "/static/images/godkendt.png", // Path to your custom PNG image
   iconSize: [35, 40], // Size of the image
-  iconAnchor: [22, 94], // Point of the icon which will correspond to marker's location
+  iconAnchor: [18, 40], // Point of the icon which will correspond to marker's location
   popupAnchor: [-3, -76], // Point from which the popup should open relative to the iconAnchor
 });
 
