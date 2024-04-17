@@ -49,6 +49,50 @@ input[type="text"] {
   margin-bottom: 10px;
 }
 
+.sort-bar {
+    padding: 10px;
+    background-color: lightgrey;
+}
+
+.sort-options {
+    display: flex;
+    justify-content: center ;
+}
+
+.sort-options button {
+    font-size: small;
+    color: black;
+    background-color: #d3d3d3;
+    border: none;
+    padding: 0px 0;
+    margin: 0 58px;
+    cursor: pointer;
+    border-radius: 4px;
+    outline: none;
+    height: auto;
+    width: auto;
+}
+
+.sort-options #sortByRank { 
+    margin-left: 5px;
+}
+.sort-options #sortByStatus { 
+    margin-right: 10px;
+}
+
+
+.sort-options button span {
+    display: inline-block;
+    color: black;
+    padding: 5px 0px;
+    margin: 0 0px;
+    border-radius: 2px;
+}
+
+.sort-options button span:hover {
+    color: grey;
+}
+
 
 button {
   padding: 5px;
@@ -130,7 +174,10 @@ button {
   overflow-y: scroll;
   list-style-type: none;
   height: 87vh;
+  padding: 0;
 }
+
+
 
 #map-container {
   height: 93vh;
@@ -138,11 +185,19 @@ button {
 
 .tip {
   border: 1px black;
-  background-color: #cfcfcf;
+  background-color: #f0efef;
   height: 30px;
-  margin: 5px;
+  padding-left: 5px;
   overflow: auto;
   word-break: break-all;
+}
+
+#tipsList li:nth-child(odd) {
+    background-color: #f0efef; /* Set color for odd list items */
+}
+
+#tipsList li:nth-child(even) {
+    background-color: #ffffff; /* Set color for even list items */
 }
 
 #listArea {
@@ -151,6 +206,8 @@ button {
 
 #sidebar {
   height: 93vh;
+  border-right: 1px solid grey;
+
 }
 
 #topbar {

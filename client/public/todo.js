@@ -222,7 +222,7 @@ async function generateTipList() {
     let list = tip["list"]
     let tipItem = document.createElement("li");
     tipItem.classList.add("tip");
-    tipItem.style.height = "30px";
+    tipItem.style.height = "60px";
 
     let categorySpan = document.createElement("span");
     categorySpan.classList.add("category");
@@ -236,9 +236,9 @@ async function generateTipList() {
     tipItem.appendChild(detailsDiv);
 
     tipItem.addEventListener("click", function () {
-      detailsDiv.style.display =
-        detailsDiv.style.display == "none" ? "block" : "none";
-      tipItem.style.height = tipItem.style.height == "30px" ? "200px" : "30px";
+      detailsDiv.style.display = detailsDiv.style.display == "none" ? "block" : "none";
+      tipItem.style.height = tipItem.style.height == "60px" ? "200px" : "60px";
+
     });
 
     tipsList.appendChild(tipItem);
