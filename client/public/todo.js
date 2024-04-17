@@ -57,7 +57,9 @@ async function loadMap(){
 
 function onMapClick(e) {
   modal.style.display = "block";
-  let marker = L.marker(e.latlng);
+  let marker = L.marker(e.latlng,{
+    icon: uplanlagtMarker,
+  });
   currentMarker = marker;
 }
 
