@@ -4,6 +4,14 @@ body {
   overflow-y: hidden;
 }
 
+.icons {
+    display: flex;
+    align-items: center;
+    width: 35px;
+    height: auto;
+    margin-top: 30px;
+    margin-bottom: 30px;
+}
 
 .top-bar {
     background: linear-gradient(to bottom, #007bff, #0b48a7);
@@ -202,12 +210,26 @@ button {
 
 #listArea {
     height: 93vh;
+    position: absolute;
 }
 
 #sidebar {
-  height: 93vh;
-  border-right: 1px solid grey;
+    position: absolute;
+    height: 93vh;
+    border-right: 1px solid grey;
+    transition: width 0.5s;
+    z-index: 1000;
+}
 
+#sidebar:hover {
+    position: absolute;
+    transition: width 0.5s;
+    width: 25%;
+}
+
+.col-11 {
+    position: relative;
+    right: 0px;
 }
 
 #topbar {
