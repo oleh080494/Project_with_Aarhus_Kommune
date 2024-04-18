@@ -50,14 +50,20 @@ marker.bindPopup("<b>Borgertip</b><br>Her er der et kæmpe hul i vejen");
 groupTipsOnMap(500);
 generateTipList();
 
-async function loadMap(){
-  data = await getTipsFromServer("/tips")
+//const startetItems = tipList.filter((item) => item.status === "startet");
+//const startetCount = startetItems.length;
+
+//const godkendtItems = tipList.filter((item) => item.status === "godkendt");
+//const godkendtCount = startetItems.length;
+
+async function loadMap() {
+  data = await getTipsFromServer("/tips");
   placeTipsOnMap(data);
 }
 
 function onMapClick(e) {
   modal.style.display = "block";
-  let marker = L.marker(e.latlng,{
+  let marker = L.marker(e.latlng, {
     icon: uplanlagtMarker,
   });
   currentMarker = marker;
@@ -96,6 +102,24 @@ addButton.addEventListener("click", function () {
   generateTipList();
 });
 
+async function placeNumbersOnMap() {
+  let tipList = await getTipsFromServer("/tips");
+  let uplanlagtItems = tipList.filter((item) => item.status === "uplanlagt");
+  let uplanlagtCount = uplanlagtItems.length;
+  let uplanlagtCountElement = document.getElementById("uplanlagtCount");
+  uplanlagtCountElement.innerHTML = uplanlagtCount;
+
+  let startetItems = tipList.filter((item) => item.status === "startet");
+  let startetCount = startetItems.length;
+  let startetCountElement = document.getElementById("startetCount");
+  startetCountElement.innerHTML = startetCount;
+
+  let godkendtItems = tipList.filter((item) => item.status === "godkendt");
+  let godkendtCount = godkendtItems.length;
+  let godkendtCountElement = document.getElementById("godkendtCount");
+  godkendtCountElement.innerHTML = godkendtCount;
+}
+
 async function addNewTip(category, description, author, lat, long) {
   try {
     let tipReturned = await postTipToServer({
@@ -104,9 +128,9 @@ async function addNewTip(category, description, author, lat, long) {
       description: description,
       author: author,
       lat: lat,
-      long: long
+      long: long,
     });
-    console.log(tipReturned)
+    console.log(tipReturned);
   } catch (err) {
     console.log(err);
   }
@@ -134,9 +158,8 @@ async function placeTipsOnMap(tipList) {
       let list = tip["list"];
       let status = list[0].status;
       text = `<b>${list[0].category}</b><br class="markerDescription">${list[0].description}</br> insendt af ${list[0].author}`;
-      console.log(status)
+      console.log(status);
       if (status == "startet") {
-        
         let marker = L.marker([list[0].lat, list[0].long], {
           icon: startetMarker,
         }).addTo(map);
@@ -186,10 +209,9 @@ async function getTipsFromServer(url) {
   if (!response.ok) {
     throw new Error(`Connection failed with status code ${response.status}`);
   }
-  let data = await response.json(); 
+  let data = await response.json();
   return data[0];
 }
-
 
 /*
 async function generateTipList() {
@@ -206,22 +228,20 @@ async function generateTipList() {
 }
 */
 
-async function groupTipsOnMap(dist){
-  data = await getTipsFromServer("/tips/group/" + dist.toString())
-  placeTipsOnMap(data)
-
+async function groupTipsOnMap(dist) {
+  data = await getTipsFromServer("/tips/group/" + dist.toString());
+  placeTipsOnMap(data);
 }
 
 async function generateTipList() {
-
   let tips = await getTipsFromServer("/tips");
-  
-  console.log(tips)
+
+  console.log(tips);
   let tipsList = document.getElementById("tipsList");
   tipsList.innerHTML = "";
-  console.log(tips)
+  console.log(tips);
   tips.forEach((tip) => {
-    let list = tip["list"]
+    let list = tip["list"];
     let tipItem = document.createElement("li");
     tipItem.classList.add("tip");
     tipItem.style.height = "60px";
@@ -238,9 +258,9 @@ async function generateTipList() {
     tipItem.appendChild(detailsDiv);
 
     tipItem.addEventListener("click", function () {
-      detailsDiv.style.display = detailsDiv.style.display == "none" ? "block" : "none";
+      detailsDiv.style.display =
+        detailsDiv.style.display == "none" ? "block" : "none";
       tipItem.style.height = tipItem.style.height == "60px" ? "200px" : "60px";
-
     });
 
     tipsList.appendChild(tipItem);
@@ -248,6 +268,7 @@ async function generateTipList() {
 }
 
 map.on("click", onMapClick);
+placeNumbersOnMap();
 
 // Get the modal
 var modal = document.getElementById("myModal");
@@ -272,5 +293,3 @@ window.onclick = function (event) {
     modal.style.display = "none";
   }
 };
-
-
