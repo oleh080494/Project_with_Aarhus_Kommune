@@ -100,6 +100,7 @@ addButton.addEventListener("click", function () {
 
   //Updates the tip list
   generateTipList();
+  placeNumbersOnMap();
 });
 
 async function placeNumbersOnMap() {
