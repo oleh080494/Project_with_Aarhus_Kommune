@@ -259,14 +259,27 @@ async function generateTipList() {
     tipItem.appendChild(detailsDiv);
 
     tipItem.addEventListener("click", function () {
-      detailsDiv.style.display =
-        detailsDiv.style.display == "none" ? "block" : "none";
-      tipItem.style.height = tipItem.style.height == "60px" ? "200px" : "60px";
+      detailsDiv.style.display = detailsDiv.style.display == "none" ? "block" : "none";
+      tipItem.classList.toggle("tip-item-clicked");
+      // Toggle height of tipItem
+      if (detailsDiv.style.display == "block") {
+      tipItem.classList.add("tip-item-clicked");
+      tipItem.classList.remove("tip-item-closed");
+      tipItem.style.height = "200px";
+    } else {
+      tipItem.classList.add("tip-item-closed");
+      tipItem.classList.remove("tip-item-clicked");
+      tipItem.style.height = "60px";
+    }
     });
 
     tipsList.appendChild(tipItem);
-  });
-}
+    });
+  }
+
+    
+
+
 
 map.on("click", onMapClick);
 placeNumbersOnMap();
