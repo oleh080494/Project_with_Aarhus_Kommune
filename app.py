@@ -312,8 +312,8 @@ def get_oldest(data):
     return oldest
 
 
-@app.route("/tips/sort/<sorting>/<direction>/<distance>", methods=["GET"])
-def sort_tips(sorting, direction, distance):
+@app.route("/tips/sort/<status>/<sorting>/<direction>/<distance>", methods=["GET"])
+def sort_tips(status, sorting, direction, distance):
     dir = False
     if str(direction) == "up":
         dir = False
@@ -321,6 +321,10 @@ def sort_tips(sorting, direction, distance):
         dir = True
 
     return_list = group_by_distance(distance)
+
+    status = str(status)
+    if status != "all":
+        return_list = filter_by_status(status, return_list)
 
     print(return_list)
 
@@ -339,6 +343,14 @@ def sort_tips(sorting, direction, distance):
     return_list = get_tips_as_dict(return_list)
 
     return make_response(jsonify(return_list, "200"))
+
+
+def filter_by_status(status, data):
+    return_list = list()
+    for tip in data:
+        if (tip.status == status):
+            return_list.append(tip)
+    return return_list
 
 
 """
