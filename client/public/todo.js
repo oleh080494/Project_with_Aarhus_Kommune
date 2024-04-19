@@ -227,6 +227,15 @@ async function generateTipList() {
     categorySpan.textContent = list[0].category;
     tipItem.appendChild(categorySpan);
 
+
+
+    let statusSpan = document.createElement("span");
+    statusSpan.classList.add("status");
+    statusSpan.textContent = list[0].status;
+    tipItem.appendChild(statusSpan);
+
+
+
     let detailsDiv = document.createElement("div");
     detailsDiv.classList.add("details");
     detailsDiv.style.display = "none";
