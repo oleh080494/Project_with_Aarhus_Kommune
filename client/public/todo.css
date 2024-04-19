@@ -231,6 +231,16 @@ button {
     z-index: 1; 
     color: rgb(88, 87, 87);
     padding-left: 20px;
+    animation: fadeIn 0.5s ease-in-out forwards; /* Apply fade-in animation */
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0; /* Start with opacity 0 (fully transparent) */
+    }
+    to {
+        opacity: 1; /* End with opacity 1 (fully visible) */
+    }
 }
 
 .number {
@@ -246,6 +256,7 @@ button {
     font-size: small;
     text-align: center;
     padding-bottom: 2px;
+    animation: fadeIn 0.7s ease-in-out forwards; /* Apply fade-in animation */
 }
 
 .col-1:hover .sidebar-text{
@@ -275,6 +286,28 @@ button {
     word-break: break-all;
 }
 
+@keyframes expandHeight {
+    from {
+        height: 60px; /* Start height */
+    }
+    to {
+        height: 200px; /* End height */
+    }
+}
+@keyframes shrinkHeight {
+    from {
+        height: 200px; /* Start height */
+    }
+    to {
+        height: 60px; /* End height */
+    }
+}
+.tip-item-clicked {
+    animation: expandHeight 0.5s ease-in-out forwards; /* Apply animation and keep the final state */
+}
+.tip-item-closed {
+    animation: shrinkHeight 0.5s ease-in-out forwards; /* Apply animation and keep the final state */
+}
 
 #test1{
     width: 400px;
