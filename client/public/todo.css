@@ -238,20 +238,6 @@ button {
     to {
         opacity: 1; /* End with opacity 1 (fully visible) */
     }
-    display: none;
-    z-index: 1; 
-    color: rgb(88, 87, 87);
-    padding-left: 20px;
-    animation: fadeIn 0.5s ease-in-out forwards; /* Apply fade-in animation */
-}
-
-@keyframes fadeIn {
-    from {
-        opacity: 0; /* Start with opacity 0 (fully transparent) */
-    }
-    to {
-        opacity: 1; /* End with opacity 1 (fully visible) */
-    }
 }
 
 .number {
@@ -322,9 +308,6 @@ button {
   word-break: break-all;
 }
 
-
-#test1{
-    width: 400px;
 
 #test1{
     width: 400px;
