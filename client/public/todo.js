@@ -23,23 +23,23 @@ L.tileLayer(
 
 var startetMarker = L.icon({
   iconUrl: "/static/images/startet.png", // Path to your custom PNG image
-  iconSize: [35, 40], // Size of the image
-  iconAnchor: [18, 40], // Point of the icon which will correspond to marker's location
-  popupAnchor: [0, -43], // Point from which the popup should open relative to the iconAnchor
+  iconSize: [25, 30], // Size of the image
+  iconAnchor: [12, 30], // Point of the icon which will correspond to marker's location
+  popupAnchor: [0, -30], // Point from which the popup should open relative to the iconAnchor
 });
 
 var uplanlagtMarker = L.icon({
   iconUrl: "/static/images/uplanlagt.png", // Path to your custom PNG image
-  iconSize: [35, 40], // Size of the image
-  iconAnchor: [18, 40], // Point of the icon which will correspond to marker's location
-  popupAnchor: [0, -43], // Point from which the popup should open relative to the iconAnchor
+  iconSize: [25, 30], // Size of the image
+  iconAnchor: [12, 30], // Point of the icon which will correspond to marker's location
+  popupAnchor: [0, -30], // Point from which the popup should open relative to the iconAnchor
 });
 
 var godkendtMarker = L.icon({
   iconUrl: "/static/images/godkendt.png", // Path to your custom PNG image
-  iconSize: [35, 40], // Size of the image
-  iconAnchor: [18, 40], // Point of the icon which will correspond to marker's location
-  popupAnchor: [0, -43], // Point from which the popup should open relative to the iconAnchor
+  iconSize: [25, 30], // Size of the image
+  iconAnchor: [12, 30], // Point of the icon which will correspond to marker's location
+  popupAnchor: [0, -30], // Point from which the popup should open relative to the iconAnchor
 });
 
 let marker = L.marker([56.16265242067542, 10.147376098763688], {
@@ -259,27 +259,24 @@ async function generateTipList() {
     tipItem.appendChild(detailsDiv);
 
     tipItem.addEventListener("click", function () {
-      detailsDiv.style.display = detailsDiv.style.display == "none" ? "block" : "none";
+      detailsDiv.style.display =
+        detailsDiv.style.display == "none" ? "block" : "none";
       tipItem.classList.toggle("tip-item-clicked");
       // Toggle height of tipItem
       if (detailsDiv.style.display == "block") {
-      tipItem.classList.add("tip-item-clicked");
-      tipItem.classList.remove("tip-item-closed");
-      tipItem.style.height = "200px";
-    } else {
-      tipItem.classList.add("tip-item-closed");
-      tipItem.classList.remove("tip-item-clicked");
-      tipItem.style.height = "60px";
-    }
+        tipItem.classList.add("tip-item-clicked");
+        tipItem.classList.remove("tip-item-closed");
+        tipItem.style.height = "200px";
+      } else {
+        tipItem.classList.add("tip-item-closed");
+        tipItem.classList.remove("tip-item-clicked");
+        tipItem.style.height = "60px";
+      }
     });
 
     tipsList.appendChild(tipItem);
-    });
-  }
-
-    
-
-
+  });
+}
 
 map.on("click", onMapClick);
 placeNumbersOnMap();
