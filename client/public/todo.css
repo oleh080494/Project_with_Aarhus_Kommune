@@ -5,29 +5,29 @@ body {
 }
 
 .icons {
-    display: flex;
-    align-items: center;
-    width: 35px;
-    height: auto;
-    margin-top: 20px;
-    margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  width: 35px;
+  height: auto;
+  margin-top: 20px;
+  margin-bottom: 20px;
 }
 
 .top-bar {
-    background: linear-gradient(to bottom, #007bff, #0b48a7);
-    height: 7vh;
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    color: white;
-    padding: 0 20px;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  background: linear-gradient(to bottom, #007bff, #0b48a7);
+  height: 7vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: white;
+  padding: 0 20px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
 .company-name {
-    font-size: 18px;
-    font-weight: bold;
+  font-size: 18px;
+  font-weight: bold;
 }
 
 .input-container {
@@ -39,7 +39,7 @@ body {
 }
 
 #author {
-    margin-right: 20px;
+  margin-right: 20px;
 }
 
 input[type="text"] {
@@ -58,49 +58,47 @@ input[type="text"] {
 }
 
 .sort-bar {
-    padding: 10px;
-    background-color: lightgrey;
+  padding: 10px;
+  background-color: lightgrey;
 }
 
 .sort-options {
-    display: flex;
-    justify-content: center ;
+  display: flex;
+  justify-content: center;
 }
 
 .sort-options button {
-    font-size: small;
-    color: black;
-    background-color: #d3d3d3;
-    border: none;
-    padding: 0px 0;
-    margin: 0 67px;
-    cursor: pointer;
-    border-radius: 4px;
-    outline: none;
-    height: auto;
-    width: auto;
+  font-size: small;
+  color: black;
+  background-color: #d3d3d3;
+  border: none;
+  padding: 0px 0;
+  margin: 0 67px;
+  cursor: pointer;
+  border-radius: 4px;
+  outline: none;
+  height: auto;
+  width: auto;
 }
 
-.sort-options #sortByRank { 
-    margin-left: 5px;
+.sort-options #sortByRank {
+  margin-left: 5px;
 }
-.sort-options #sortByStatus { 
-    margin-right: 10px;
+.sort-options #sortByStatus {
+  margin-right: 10px;
 }
-
 
 .sort-options button span {
-    display: inline-block;
-    color: black;
-    padding: 5px 0px;
-    margin: 0 0px;
-    border-radius: 2px;
+  display: inline-block;
+  color: black;
+  padding: 5px 0px;
+  margin: 0 0px;
+  border-radius: 2px;
 }
 
 .sort-options button span:hover {
-    color: grey;
+  color: grey;
 }
-
 
 button {
   padding: 5px;
@@ -116,13 +114,13 @@ button {
 }
 
 .modal-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
 .modal-title {
-    margin: 0; /* Remove default margin */
+  margin: 0; /* Remove default margin */
 }
 
 /* The Modal (background) */
@@ -185,8 +183,6 @@ button {
   padding: 0;
 }
 
-
-
 #map-container {
   height: 93vh;
 }
@@ -201,29 +197,30 @@ button {
 }
 
 #tipsList li:nth-child(odd) {
-    background-color: #f0efef; /* Set color for odd list items */
+  background-color: #f0efef; /* Set color for odd list items */
 }
 
 #tipsList li:nth-child(even) {
-    background-color: #ffffff; /* Set color for even list items */
+  background-color: #ffffff; /* Set color for even list items */
 }
 
 #listArea {
-    height: 93vh;
-    position: absolute;
+  height: 93vh;
+  position: absolute;
+  overflow: scroll;
 }
 
 #sidebar {
-    position: absolute;
-    height: 93vh;
-    border-right: 1px solid grey;
-    transition: width 0.3s;
-    z-index: 1000;
+  position: absolute;
+  height: 93vh;
+  border-right: 1px solid grey;
+  transition: width 0.3s;
+  z-index: 1000;
 }
 .sidebar-icon-text {
-    display: flex;
-    align-items: center;
-    position: relative;
+  display: flex;
+  align-items: center;
+  position: relative;
 }
 
 .sidebar-text {
@@ -256,25 +253,24 @@ button {
     font-size: small;
     text-align: center;
     padding-bottom: 2px;
-    animation: fadeIn 0.7s ease-in-out forwards; /* Apply fade-in animation */
 }
 
-.col-1:hover .sidebar-text{
-    display: block; 
+.col-1:hover .sidebar-text {
+  display: block;
 }
-.col-1:hover .number{
-    display: block; 
+.col-1:hover .number {
+  display: block;
 }
 
 #sidebar:hover {
-    position: absolute;
-    transition: width 0.3s;
-    width: 30%;
+  position: absolute;
+  transition: width 0.3s;
+  width: 30%;
 }
 
 .col-11 {
-    position: relative;
-    right: 0px;
+  position: relative;
+  right: 0px;
 }
 
 #topbar {
@@ -283,33 +279,10 @@ button {
 }
 
 .markerDescription {
-    word-break: break-all;
+  word-break: break-all;
 }
 
-@keyframes expandHeight {
-    from {
-        height: 60px; /* Start height */
-    }
-    to {
-        height: 200px; /* End height */
-    }
-}
-@keyframes shrinkHeight {
-    from {
-        height: 200px; /* Start height */
-    }
-    to {
-        height: 60px; /* End height */
-    }
-}
-.tip-item-clicked {
-    animation: expandHeight 0.5s ease-in-out forwards; /* Apply animation and keep the final state */
-}
-.tip-item-closed {
-    animation: shrinkHeight 0.5s ease-in-out forwards; /* Apply animation and keep the final state */
-}
 
 #test1{
     width: 400px;
 }
-
