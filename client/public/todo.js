@@ -23,23 +23,23 @@ L.tileLayer(
 
 var startetMarker = L.icon({
   iconUrl: "/static/images/startet.png", // Path to your custom PNG image
-  iconSize: [35, 40], // Size of the image
-  iconAnchor: [18, 40], // Point of the icon which will correspond to marker's location
-  popupAnchor: [0, -43], // Point from which the popup should open relative to the iconAnchor
+  iconSize: [25, 30], // Size of the image
+  iconAnchor: [12, 30], // Point of the icon which will correspond to marker's location
+  popupAnchor: [0, -30], // Point from which the popup should open relative to the iconAnchor
 });
 
 var uplanlagtMarker = L.icon({
   iconUrl: "/static/images/uplanlagt.png", // Path to your custom PNG image
-  iconSize: [35, 40], // Size of the image
-  iconAnchor: [18, 40], // Point of the icon which will correspond to marker's location
-  popupAnchor: [0, -43], // Point from which the popup should open relative to the iconAnchor
+  iconSize: [25, 30], // Size of the image
+  iconAnchor: [12, 30], // Point of the icon which will correspond to marker's location
+  popupAnchor: [0, -30], // Point from which the popup should open relative to the iconAnchor
 });
 
 var godkendtMarker = L.icon({
   iconUrl: "/static/images/godkendt.png", // Path to your custom PNG image
-  iconSize: [35, 40], // Size of the image
-  iconAnchor: [18, 40], // Point of the icon which will correspond to marker's location
-  popupAnchor: [0, -43], // Point from which the popup should open relative to the iconAnchor
+  iconSize: [25, 30], // Size of the image
+  iconAnchor: [12, 30], // Point of the icon which will correspond to marker's location
+  popupAnchor: [0, -30], // Point from which the popup should open relative to the iconAnchor
 });
 
 let marker = L.marker([56.16265242067542, 10.147376098763688], {
@@ -94,7 +94,26 @@ addButton.addEventListener("click", function () {
 
   //Updates the tip list
   generateTipList();
+  placeNumbersOnMap();
 });
+
+async function placeNumbersOnMap() {
+  let tipList = await getTipsFromServer("/tips");
+  let uplanlagtItems = tipList.filter((item) => item.status === "uplanlagt");
+  let uplanlagtCount = uplanlagtItems.length;
+  let uplanlagtCountElement = document.getElementById("uplanlagtCount");
+  uplanlagtCountElement.innerHTML = uplanlagtCount;
+
+  let startetItems = tipList.filter((item) => item.status === "startet");
+  let startetCount = startetItems.length;
+  let startetCountElement = document.getElementById("startetCount");
+  startetCountElement.innerHTML = startetCount;
+
+  let godkendtItems = tipList.filter((item) => item.status === "godkendt");
+  let godkendtCount = godkendtItems.length;
+  let godkendtCountElement = document.getElementById("godkendtCount");
+  godkendtCountElement.innerHTML = godkendtCount;
+}
 
 async function addNewTip(category, description, author, lat, long) {
   try {
@@ -245,7 +264,17 @@ async function generateTipList() {
     tipItem.addEventListener("click", function () {
       detailsDiv.style.display =
         detailsDiv.style.display == "none" ? "block" : "none";
-      tipItem.style.height = tipItem.style.height == "60px" ? "200px" : "60px";
+      tipItem.classList.toggle("tip-item-clicked");
+      // Toggle height of tipItem
+      if (detailsDiv.style.display == "block") {
+        tipItem.classList.add("tip-item-clicked");
+        tipItem.classList.remove("tip-item-closed");
+        tipItem.style.height = "200px";
+      } else {
+        tipItem.classList.add("tip-item-closed");
+        tipItem.classList.remove("tip-item-clicked");
+        tipItem.style.height = "60px";
+      }
     });
 
     tipsList.appendChild(tipItem);
@@ -253,6 +282,7 @@ async function generateTipList() {
 }
 
 map.on("click", onMapClick);
+placeNumbersOnMap();
 
 // Get the modal
 var modal = document.getElementById("myModal");
