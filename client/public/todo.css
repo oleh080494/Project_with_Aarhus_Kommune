@@ -194,6 +194,7 @@ button {
   padding-left: 5px;
   overflow: auto;
   word-break: break-all;
+  position: relative;
 }
 
 #tipsList li:nth-child(odd) {
@@ -311,6 +312,9 @@ button {
   word-break: break-all;
 }
 
-#test1 {
-  width: 400px;
+.status {
+  position: absolute;
+  right: 0;
+  top: 0;
+  padding-right: 10px;
 }

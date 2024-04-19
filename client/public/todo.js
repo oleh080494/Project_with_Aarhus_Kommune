@@ -50,14 +50,8 @@ marker.bindPopup("<b>Borgertip</b><br>Her er der et kæmpe hul i vejen");
 groupTipsOnMap(500);
 generateTipList();
 
-//const startetItems = tipList.filter((item) => item.status === "startet");
-//const startetCount = startetItems.length;
-
-//const godkendtItems = tipList.filter((item) => item.status === "godkendt");
-//const godkendtCount = startetItems.length;
-
 async function loadMap() {
-  data = await getTipsFromServer("/tips");
+  data = await getTipsFromServer("/tips/500");
   placeTipsOnMap(data);
 }
 
@@ -235,7 +229,7 @@ async function groupTipsOnMap(dist) {
 }
 
 async function generateTipList() {
-  let tips = await getTipsFromServer("/tips");
+  let tips = await getTipsFromServer("/tips/500");
 
   console.log(tips);
   let tipsList = document.getElementById("tipsList");
@@ -251,6 +245,15 @@ async function generateTipList() {
     categorySpan.classList.add("category");
     categorySpan.textContent = list[0].category;
     tipItem.appendChild(categorySpan);
+
+
+
+    let statusSpan = document.createElement("span");
+    statusSpan.classList.add("status");
+    statusSpan.textContent = list[0].status;
+    tipItem.appendChild(statusSpan);
+
+
 
     let detailsDiv = document.createElement("div");
     detailsDiv.classList.add("details");
