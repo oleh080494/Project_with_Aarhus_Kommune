@@ -294,7 +294,20 @@ async function groupTipsOnMap(dist) {
 async function generateTipList() {
   let tipsList = document.getElementById("tipsList");
   tipsList.innerHTML = "";
-  tipList.forEach((tip) => {
+  console.log(tips);
+  tips.forEach((tip) => {
+    let uplanlagtIcon = document.createElement("img");
+    uplanlagtIcon.src = "../static/images/uplanlagt.png";
+    uplanlagtIcon.classList.add("uplanlagtIcon");
+
+    let startetIcon = document.createElement("img");
+    startetIcon.src = "../static/images/startet.png";
+    startetIcon.classList.add("startetIcon");
+
+    let godkendtIcon = document.createElement("img");
+    godkendtIcon.src = "../static/images/godkendt.png";
+    godkendtIcon.classList.add("godkendtIcon");
+
     let list = tip["list"];
     let tipItem = document.createElement("li");
     tipItem.classList.add("tip");
@@ -307,8 +320,15 @@ async function generateTipList() {
 
     let statusSpan = document.createElement("span");
     statusSpan.classList.add("status");
-    statusSpan.textContent = tip["status"];
-    tipItem.appendChild(statusSpan);
+    if (tip["status"] === "uplanlagt") {
+      tipItem.appendChild(uplanlagtIcon);
+    } else if (tip["status"] === "startet") {
+      tipItem.appendChild(startetIcon);
+    } else {
+      tipItem.appendChild(godkendtIcon);
+    }
+    //statusSpan.textContent = tip["status"];
+    //tipItem.appendChild(statusSpan);
 
     let detailsDiv = document.createElement("div");
     detailsDiv.classList.add("details");
