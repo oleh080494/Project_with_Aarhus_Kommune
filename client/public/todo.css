@@ -63,8 +63,6 @@ input[type="text"] {
 }
 
 .sort-options {
-  display: flex;
-  justify-content: center;
 }
 
 .sort-options button {
@@ -73,7 +71,7 @@ input[type="text"] {
   background-color: #d3d3d3;
   border: none;
   padding: 0px 0;
-  margin: 0 67px;
+  margin: 0px;
   cursor: pointer;
   border-radius: 4px;
   outline: none;
@@ -89,7 +87,6 @@ input[type="text"] {
 }
 
 .sort-options button span {
-  display: inline-block;
   color: black;
   padding: 5px 0px;
   margin: 0 0px;
@@ -338,4 +335,15 @@ button {
   position: absolute;
   right: 15px;
   top: 15px;
+}
+
+.sorting {
+  display: flex;
+  align-items: center;
+}
+.arrow-down {
+  width: 15px;
+  height: 10px;
+  margin-left: 3px;
+  position: relative;
 }
