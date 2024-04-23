@@ -295,7 +295,7 @@ async function generateTipList() {
   let tipsList = document.getElementById("tipsList");
   tipsList.innerHTML = "";
   console.log(tips);
-  tips.forEach((tip) => {
+  tipList.forEach((tip) => {
     let uplanlagtIcon = document.createElement("img");
     uplanlagtIcon.src = "../static/images/uplanlagt.png";
     uplanlagtIcon.classList.add("uplanlagtIcon");
