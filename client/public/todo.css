@@ -319,6 +319,27 @@ button {
   padding-right: 10px;
 }
 
+.uplanlagtIcon {
+  height: 30px;
+  position: absolute;
+  right: 15px;
+  top: 15px;
+}
+
+.startetIcon {
+  height: 30px;
+  position: absolute;
+  right: 15px;
+  top: 15px;
+}
+
+.godkendtIcon {
+  height: 30px;
+  position: absolute;
+  right: 15px;
+  top: 15px;
+}
+
 #markerBtn {
   height: 60px;
 }
@@ -329,8 +350,3 @@ button {
   height: 100px;
   margin-bottom: 20px;
 }
-
-
-
-
-
