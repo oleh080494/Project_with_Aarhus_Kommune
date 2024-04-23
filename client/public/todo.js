@@ -217,7 +217,12 @@ async function placeTipsOnMap() {
     tipList.forEach((tip) => {
       let list = tip["list"];
       let status = tip["status"];
-      text = createPopUpHTML(tip["category"], list[0].description, list[0].author, tip["status"]);
+      text = createPopUpHTML(
+        tip["category"],
+        list[0].description,
+        list[0].author,
+        tip["status"]
+      );
       let marker;
       if (status == "startet") {
         marker = L.marker([list[0].lat, list[0].long], {
@@ -241,7 +246,6 @@ async function placeTipsOnMap() {
     console.log(err);
   }
 }
-
 
 function createPopUpHTML(category, description, author, status) {
   text = `<div class="container-fluid">
@@ -286,7 +290,6 @@ function createPopUpHTML(category, description, author, status) {
   return text;
 }
 
-
 function reloadMarkers() {
   markers.forEach((marker) => {
     map.removeLayer(marker);
@@ -315,7 +318,6 @@ async function getTipsFromServer(url) {
   let data = await response.json();
   return data[0];
 }
-
 
 async function groupTipsOnMap(dist) {
   data = await getTipsFromServer("/tips/group/" + dist.toString());
