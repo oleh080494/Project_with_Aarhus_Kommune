@@ -183,6 +183,36 @@ button {
   padding: 0;
 }
 
+.description {
+  display: flex;
+  flex-direction: row;
+}
+
+.tabs-container {
+  margin-right: 20px;
+  margin-left: 10px;
+  width: auto;
+}
+
+.info-div {
+  padding-bottom: 20px;
+  cursor: pointer;
+}
+
+.tab {
+  padding-left: 5px;
+  padding-right: 5px;
+  border-radius: 5px;
+  margin-right: 25px;
+  cursor: pointer;
+  border: 1px black;
+}
+
+.tab:hover, .tab.active {
+  background-color: lightgrey;
+  border-top: none;
+}
+
 #map-container {
   height: 93vh;
 }
@@ -280,9 +310,7 @@ button {
 .tip-item-closed {
   animation: shrinkHeight 0.5s ease-in-out forwards; /* Apply animation and keep the final state */
 }
-.tip {
-  cursor: pointer;
-}
+
 
 .col-1:hover .sidebar-text {
   display: block;
