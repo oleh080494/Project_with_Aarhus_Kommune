@@ -337,6 +337,21 @@ button {
   top: 15px;
 }
 
+#markerBtn {
+  height: 60px;
+}
+
+#markerImg {
+  object-fit: cover;
+  overflow: hidden;
+  height: 100px;
+  margin: 10px;
+}
+
+.imageRow {
+  background-color: rgb(215, 211, 215) !important;
+}
+
 .sorting {
   display: flex;
   align-items: center;

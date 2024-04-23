@@ -326,8 +326,6 @@ def sort_tips(status, sorting, direction, distance):
     if status != "all":
         return_list = filter_by_status(status, return_list)
 
-    print(return_list)
-
     sorting = str(sorting)
     print("sorting by : " + str(sorting))
 
