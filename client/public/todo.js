@@ -98,7 +98,7 @@ addButton.addEventListener("click", function () {
 });
 
 async function placeNumbersOnMap() {
-  let tipList = await getTipsFromServer("/tips");
+  let tipList = await getTipsFromServer("/tips/500");
   let uplanlagtItems = tipList.filter((item) => item.status === "uplanlagt");
   let uplanlagtCount = uplanlagtItems.length;
   let uplanlagtCountElement = document.getElementById("uplanlagtCount");
@@ -236,6 +236,18 @@ async function generateTipList() {
   tipsList.innerHTML = "";
   console.log(tips);
   tips.forEach((tip) => {
+    let uplanlagtIcon = document.createElement("img");
+    uplanlagtIcon.src = "../static/images/uplanlagt.png";
+    uplanlagtIcon.classList.add("uplanlagtIcon");
+
+    let startetIcon = document.createElement("img");
+    startetIcon.src = "../static/images/startet.png";
+    startetIcon.classList.add("startetIcon");
+
+    let godkendtIcon = document.createElement("img");
+    godkendtIcon.src = "../static/images/godkendt.png";
+    godkendtIcon.classList.add("godkendtIcon");
+
     let list = tip["list"];
     let tipItem = document.createElement("li");
     tipItem.classList.add("tip");
@@ -246,14 +258,17 @@ async function generateTipList() {
     categorySpan.textContent = list[0].category;
     tipItem.appendChild(categorySpan);
 
-
-
     let statusSpan = document.createElement("span");
     statusSpan.classList.add("status");
-    statusSpan.textContent = list[0].status;
-    tipItem.appendChild(statusSpan);
-
-
+    if (tip["status"] === "uplanlagt") {
+      tipItem.appendChild(uplanlagtIcon);
+    } else if (tip["status"] === "startet") {
+      tipItem.appendChild(startetIcon);
+    } else {
+      tipItem.appendChild(godkendtIcon);
+    }
+    //statusSpan.textContent = tip["status"];
+    //tipItem.appendChild(statusSpan);
 
     let detailsDiv = document.createElement("div");
     detailsDiv.classList.add("details");
