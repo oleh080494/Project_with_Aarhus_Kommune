@@ -258,13 +258,13 @@ function createPopUpHTML(category, description, author, status) {
 
       </div>
   </div>
-  <div class="row">
-      <div class="col-7">
+  <div class="row imageRow">
+      <div class="col-6">
           <div class="row">
               <p>${description}</p>
           </div>
       </div>
-      <div class="col-5">
+      <div class="col-6">
           <div class="row">
             <img id="markerImg" src="static/images/park.png" alt="Park Image">
           </div>

@@ -348,5 +348,13 @@ button {
   object-fit: cover;
   overflow: hidden;
   height: 100px;
-  margin-bottom: 20px;
+  margin: 10px;
+
 }
+
+
+
+.imageRow {
+  background-color:rgb(215, 211, 215) !important;
+}
+
