@@ -2,6 +2,14 @@
 
 let todoList = document.querySelector("ul");
 
+let tipList;
+let markers = [];
+
+let sortingStatus = "all";
+let sortingBy = "date";
+let sortingDirection = "down";
+let sortingRange = "500";
+
 let addButton = document.getElementById("addButton");
 
 let currentMarker;
@@ -42,17 +50,76 @@ var godkendtMarker = L.icon({
   popupAnchor: [0, -30], // Point from which the popup should open relative to the iconAnchor
 });
 
-let marker = L.marker([56.16265242067542, 10.147376098763688], {
-  icon: godkendtMarker,
-}).addTo(map);
-marker.bindPopup("<b>Borgertip</b><br>Her er der et kæmpe hul i vejen");
+reloadMap().then(() => {
+  placeNumbersOnMap();
+});
 
-groupTipsOnMap(500);
-generateTipList();
+generateSideBarActionListeners();
+generateSortingActionListeners();
 
-async function loadMap() {
-  data = await getTipsFromServer("/tips/500");
-  placeTipsOnMap(data);
+async function reloadMap() {
+  let tipUrl = `/tips/sort/${sortingStatus}/${sortingBy}/${sortingDirection}/${sortingRange}`;
+  tipList = await getTipsFromServer(tipUrl);
+  generateTipList();
+  reloadMarkers();
+}
+
+function generateSortingActionListeners() {
+  let sortByDate = document.getElementById("sortByDate");
+  let sortByRank = document.getElementById("sortByRank");
+  let sortByStatus = document.getElementById("sortByStatus");
+  let sortByTitle = document.getElementById("sortByTitle");
+
+  sortByDate.addEventListener("click", function () {
+    updateSorting("date");
+    reloadMap();
+  });
+  sortByRank.addEventListener("click", function () {
+    updateSorting("ranking");
+    reloadMap();
+  });
+  sortByStatus.addEventListener("click", function () {
+    updateSorting("status");
+    reloadMap();
+  });
+  sortByTitle.addEventListener("click", function () {
+    updateSorting("category");
+    reloadMap();
+  });
+}
+
+function updateSorting(by) {
+  if (sortingBy === by) {
+    if (sortingDirection === "up") {
+      sortingDirection = "down";
+    } else {
+      sortingDirection = "up";
+    }
+  } else {
+    sortingBy = by;
+  }
+}
+
+function generateSideBarActionListeners() {
+  let uplanlagt = document.getElementById("uplanlagt");
+  uplanlagt.addEventListener("click", function () {
+    sortingStatus = "uplanlagt";
+    console.log("sorting by" + sortingStatus);
+    reloadMap();
+  });
+  let godkendt = document.getElementById("godkendt");
+  godkendt.addEventListener("click", function () {
+    sortingStatus = "godkendt";
+    console.log("sorting by" + sortingStatus);
+    reloadMap();
+  });
+
+  let startet = document.getElementById("startet");
+  startet.addEventListener("click", function () {
+    sortingStatus = "startet";
+    console.log("sorting by" + sortingStatus);
+    reloadMap();
+  });
 }
 
 function onMapClick(e) {
@@ -93,12 +160,10 @@ addButton.addEventListener("click", function () {
   document.getElementById("author").value = "";
 
   //Updates the tip list
-  generateTipList();
-  placeNumbersOnMap();
+  reloadMap();
 });
 
-async function placeNumbersOnMap() {
-  let tipList = await getTipsFromServer("/tips");
+function placeNumbersOnMap() {
   let uplanlagtItems = tipList.filter((item) => item.status === "uplanlagt");
   let uplanlagtCount = uplanlagtItems.length;
   let uplanlagtCountElement = document.getElementById("uplanlagtCount");
@@ -147,50 +212,48 @@ async function postTipToServer(data = {}) {
   return await response.json();
 }
 
-async function placeTipsOnMap(tipList) {
+async function placeTipsOnMap() {
   try {
     tipList.forEach((tip) => {
       let list = tip["list"];
-      let status = list[0].status;
+      let status = tip["status"];
       text = `<b>${list[0].category}</b><br class="markerDescription">${list[0].description}</br> insendt af ${list[0].author}`;
-      console.log(status);
+      let marker;
       if (status == "startet") {
-        let marker = L.marker([list[0].lat, list[0].long], {
+        marker = L.marker([list[0].lat, list[0].long], {
           icon: startetMarker,
-        }).addTo(map);
-        marker.bindPopup(text);
+        }).bindPopup(text);
       } else if (status == "uplanlagt") {
-        let marker = L.marker([list[0].lat, list[0].long], {
+        marker = L.marker([list[0].lat, list[0].long], {
           icon: uplanlagtMarker,
-        }).addTo(map);
-        marker.bindPopup(text);
+        }).bindPopup(text);
       } else {
-        let marker = L.marker([list[0].lat, list[0].long], {
+        marker = L.marker([list[0].lat, list[0].long], {
           icon: godkendtMarker,
-        }).addTo(map);
-        marker.bindPopup(text);
+        }).bindPopup(text);
       }
-
-      /*
-      text = `<div class="container-fluid">
-      <div class="row">
-          <div class="col-6" id="test1">
-              <div class="row">
-                  <p>hej</p>
-              </div>
-          </div>
-          <div class="col-6" id="test2">
-              <div class="row">
-                  <p>farvel</p>
-              </div>
-          </div>
-      </div>
-  </div>`;
-      */
+      markers.push(marker);
+    });
+    markers.forEach((marker) => {
+      map.addLayer(marker);
     });
   } catch (err) {
     console.log(err);
   }
+}
+
+function reloadMarkers() {
+  markers.forEach((marker) => {
+    map.removeLayer(marker);
+  });
+
+  console.log(markers);
+  console.log("reloading markers");
+  markers = [];
+
+  console.log(markers);
+
+  placeTipsOnMap();
 }
 
 async function getTipsFromServer(url) {
@@ -229,13 +292,9 @@ async function groupTipsOnMap(dist) {
 }
 
 async function generateTipList() {
-  let tips = await getTipsFromServer("/tips/500");
-
-  console.log(tips);
   let tipsList = document.getElementById("tipsList");
   tipsList.innerHTML = "";
-  console.log(tips);
-  tips.forEach((tip) => {
+  tipList.forEach((tip) => {
     let list = tip["list"];
     let tipItem = document.createElement("li");
     tipItem.classList.add("tip");
@@ -246,14 +305,10 @@ async function generateTipList() {
     categorySpan.textContent = list[0].category;
     tipItem.appendChild(categorySpan);
 
-
-
     let statusSpan = document.createElement("span");
     statusSpan.classList.add("status");
-    statusSpan.textContent = list[0].status;
+    statusSpan.textContent = tip["status"];
     tipItem.appendChild(statusSpan);
-
-
 
     let detailsDiv = document.createElement("div");
     detailsDiv.classList.add("details");
@@ -282,7 +337,6 @@ async function generateTipList() {
 }
 
 map.on("click", onMapClick);
-placeNumbersOnMap();
 
 // Get the modal
 var modal = document.getElementById("myModal");
