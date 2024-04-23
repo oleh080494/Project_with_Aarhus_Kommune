@@ -216,15 +216,9 @@ async function placeTipsOnMap() {
   try {
     tipList.forEach((tip) => {
       let list = tip["list"];
-<<<<<<< HEAD
-      let status = list[0].status;
-      let text = createPopUpHTML(tip["category"], list[0].description, list[0].author, tip["status"]);
-      console.log(status);
-=======
       let status = tip["status"];
-      text = `<b>${list[0].category}</b><br class="markerDescription">${list[0].description}</br> insendt af ${list[0].author}`;
+      text = createPopUpHTML(tip["category"], list[0].description, list[0].author, tip["status"]);
       let marker;
->>>>>>> ac7c9a726c2d1fbbc323916ebf34997521f20e27
       if (status == "startet") {
         marker = L.marker([list[0].lat, list[0].long], {
           icon: startetMarker,
@@ -238,21 +232,16 @@ async function placeTipsOnMap() {
           icon: godkendtMarker,
         }).bindPopup(text);
       }
-<<<<<<< HEAD
-
-=======
       markers.push(marker);
     });
     markers.forEach((marker) => {
       map.addLayer(marker);
->>>>>>> ac7c9a726c2d1fbbc323916ebf34997521f20e27
     });
   } catch (err) {
     console.log(err);
   }
 }
 
-<<<<<<< HEAD
 
 function createPopUpHTML(category, description, author, status) {
   text = `<div class="container-fluid">
@@ -298,15 +287,6 @@ function createPopUpHTML(category, description, author, status) {
 }
 
 
-
-
-
-
-
-
-
-
-=======
 function reloadMarkers() {
   markers.forEach((marker) => {
     map.removeLayer(marker);
@@ -321,7 +301,6 @@ function reloadMarkers() {
   placeTipsOnMap();
 }
 
->>>>>>> ac7c9a726c2d1fbbc323916ebf34997521f20e27
 async function getTipsFromServer(url) {
   const response = await fetch(url, {
     method: "GET",
