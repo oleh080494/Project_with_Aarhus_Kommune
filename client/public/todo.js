@@ -294,7 +294,6 @@ async function groupTipsOnMap(dist) {
 async function generateTipList() {
   let tipsList = document.getElementById("tipsList");
   tipsList.innerHTML = "";
-  console.log(tips);
   tipList.forEach((tip) => {
     let uplanlagtIcon = document.createElement("img");
     uplanlagtIcon.src = "../static/images/uplanlagt.png";
