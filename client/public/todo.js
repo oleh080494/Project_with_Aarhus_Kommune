@@ -152,7 +152,7 @@ async function placeTipsOnMap(tipList) {
     tipList.forEach((tip) => {
       let list = tip["list"];
       let status = list[0].status;
-      text = `<b>${list[0].category}</b><br class="markerDescription">${list[0].description}</br> insendt af ${list[0].author}`;
+      let text = createPopUpHTML(tip["category"], list[0].description, list[0].author, tip["status"]);
       console.log(status);
       if (status == "startet") {
         let marker = L.marker([list[0].lat, list[0].long], {
@@ -171,27 +171,64 @@ async function placeTipsOnMap(tipList) {
         marker.bindPopup(text);
       }
 
-      /*
-      text = `<div class="container-fluid">
-      <div class="row">
-          <div class="col-6" id="test1">
-              <div class="row">
-                  <p>hej</p>
-              </div>
-          </div>
-          <div class="col-6" id="test2">
-              <div class="row">
-                  <p>farvel</p>
-              </div>
-          </div>
-      </div>
-  </div>`;
-      */
     });
   } catch (err) {
     console.log(err);
   }
 }
+
+
+function createPopUpHTML(category, description, author, status) {
+  text = `<div class="container-fluid">
+  <div class="row">
+      <div class="col-8">
+          <div class="row">
+              <p>${category}</p>
+          </div>
+      </div>
+      <div class="col-4">
+          <div class="row">
+              <p>23.04.2024</p>
+          </div>
+
+      </div>
+  </div>
+  <div class="row">
+      <div class="col-7">
+          <div class="row">
+              <p>${description}</p>
+          </div>
+      </div>
+      <div class="col-5">
+          <div class="row">
+            <img id="markerImg" src="static/images/park.png" alt="Park Image">
+          </div>
+      </div>
+  </div>
+  <div class="row">
+      <div class="col-8">
+          <div class="row">
+              <p>- ${author}</p>
+          </div>
+      </div>
+      <div class="col-4">
+          <div class="row">
+              <button type="button" class="btn btn-success" id="markerBtn">Send videre</button>
+          </div>
+      </div>
+  </div>
+</div>`;
+  return text;
+}
+
+
+
+
+
+
+
+
+
 
 async function getTipsFromServer(url) {
   const response = await fetch(url, {
@@ -208,20 +245,6 @@ async function getTipsFromServer(url) {
   return data[0];
 }
 
-/*
-async function generateTipList() {
-  let tips = await getTipsFromServer();
-  let tipsList = document.getElementById("tipsList");
-  tipsList.innerHTML = "";
-  tips.forEach((tip) => {
-    let tipItem = document.createElement("li");
-    tipItem.classList.add("tip");
-    tipItem.innerHTML = `<b>${tip.category}</b><b>${tip.description}<b>Insendt af ${tip.author}`;
-    console.log("Added list item");
-    tipsList.appendChild(tipItem);
-  });
-}
-*/
 
 async function groupTipsOnMap(dist) {
   data = await getTipsFromServer("/tips/group/" + dist.toString());

@@ -318,3 +318,19 @@ button {
   top: 0;
   padding-right: 10px;
 }
+
+#markerBtn {
+  height: 60px;
+}
+
+#markerImg {
+  object-fit: cover;
+  overflow: hidden;
+  height: 100px;
+  margin-bottom: 20px;
+}
+
+
+
+
+
