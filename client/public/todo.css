@@ -180,6 +180,48 @@ button {
   padding: 0;
 }
 
+.description {
+  display: flex;
+  flex-direction: row;
+}
+
+.info-div {
+  padding-bottom: 20px;
+  cursor: pointer;
+}
+
+.tab-container {
+  display: flex;
+  justify-content: flex-start;
+}
+
+.tab {
+  flex: 1; 
+  display: flex; 
+  justify-content: center; 
+  align-items: center; 
+  padding: 3px;
+  border-right: 1px solid lightgrey;
+  border-top: 1px solid lightgrey;
+  border-bottom: 1px solid lightgrey;
+  border-left: 1px solid lightgrey;
+  cursor: pointer;
+  transition: background-color 0.3s ease, border-color 0.3s ease; 
+}
+
+.tab:hover {
+  background-color: lightgrey; 
+}
+
+.tab.active {
+  background-color: white; 
+  border: none;
+}
+
+
+
+
+
 #map-container {
   height: 93vh;
 }
@@ -188,7 +230,6 @@ button {
   border: 1px black;
   background-color: #f0efef;
   height: 30px;
-  padding-left: 5px;
   overflow: auto;
   word-break: break-all;
   position: relative;
@@ -277,9 +318,7 @@ button {
 .tip-item-closed {
   animation: shrinkHeight 0.5s ease-in-out forwards; /* Apply animation and keep the final state */
 }
-.tip {
-  cursor: pointer;
-}
+
 
 .col-1:hover .sidebar-text {
   display: block;

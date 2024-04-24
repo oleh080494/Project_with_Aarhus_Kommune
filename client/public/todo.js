@@ -345,48 +345,72 @@ async function generateTipList() {
     tipItem.classList.add("tip");
     tipItem.style.height = "60px";
 
-    let categorySpan = document.createElement("span");
-    categorySpan.classList.add("category");
-    categorySpan.textContent = list[0].category;
-    tipItem.appendChild(categorySpan);
 
-    let statusSpan = document.createElement("span");
-    statusSpan.classList.add("status");
-    if (tip["status"] === "uplanlagt") {
-      tipItem.appendChild(uplanlagtIcon);
-    } else if (tip["status"] === "startet") {
-      tipItem.appendChild(startetIcon);
-    } else {
-      tipItem.appendChild(godkendtIcon);
+
+  let infoDiv = document.createElement("div");
+  infoDiv.classList.add("info-div");
+
+  let categorySpan = document.createElement("span");
+  categorySpan.classList.add("category");
+  categorySpan.textContent = list[0].category;
+  infoDiv.appendChild(categorySpan);
+
+
+  let statusSpan = document.createElement("span");
+  statusSpan.classList.add("status");
+  statusSpan.textContent = list[0].status;
+  infoDiv.appendChild(statusSpan);
+  
+  tipItem.appendChild(infoDiv);
+
+
+    let tabsContainer = document.createElement("div");
+    tabsContainer.classList.add("tabs-container");
+    tabsContainer.style.display = "flex";
+    tabsContainer.style.display = "none";
+    
+    for (let i = 0; i < list.length; i++) {
+      let tab = document.createElement("div");
+      tab.classList.add("tab");
+      tab.textContent = `BorgerTip ${i + 1}`;
+      tab.addEventListener("click", (event) => {
+        event.stopPropagation(); 
+        detailsDiv.innerHTML = 
+        `<div class="description" id="descriptionBox"><b>${list[i].description}<b></div> - Insendt af ${list[i].author}`;
+      });
+      tabsContainer.appendChild(tab);
     }
-    //statusSpan.textContent = tip["status"];
-    //tipItem.appendChild(statusSpan);
+    tipItem.appendChild(tabsContainer);
 
     let detailsDiv = document.createElement("div");
     detailsDiv.classList.add("details");
     detailsDiv.style.display = "none";
-    detailsDiv.innerHTML = `<b>${list[0].description}<b> - Insendt af ${list[0].author}`;
+    detailsDiv.innerHTML = `<div class="description" id="descriptionBox"><b>${list[0].description}<b></div> - Insendt af ${list[0].author}`;
     tipItem.appendChild(detailsDiv);
 
-    tipItem.addEventListener("click", function () {
-      detailsDiv.style.display =
-        detailsDiv.style.display == "none" ? "block" : "none";
-      tipItem.classList.toggle("tip-item-clicked");
-      // Toggle height of tipItem
-      if (detailsDiv.style.display == "block") {
-        tipItem.classList.add("tip-item-clicked");
-        tipItem.classList.remove("tip-item-closed");
-        tipItem.style.height = "200px";
-      } else {
-        tipItem.classList.add("tip-item-closed");
-        tipItem.classList.remove("tip-item-clicked");
-        tipItem.style.height = "60px";
-      }
-    });
+    
+
+// Add a click event listener to the toggleButton
+infoDiv.addEventListener("click", function() {
+  detailsDiv.style.display = detailsDiv.style.display == "none" ? "block" : "none";
+  tabsContainer.style.display = tabsContainer.style.display == "none" ? "flex" : "none"; // Toggle tabs visibility
+  
+  tipItem.classList.toggle("tip-item-clicked");
+  if (detailsDiv.style.display == "block") {
+    tipItem.classList.add("tip-item-clicked");
+    tipItem.classList.remove("tip-item-closed");
+    tipItem.style.height = "200px";
+  } else {
+    tipItem.classList.add("tip-item-closed");
+    tipItem.classList.remove("tip-item-clicked");
+    tipItem.style.height = "60px";
+  }
+});
 
     tipsList.appendChild(tipItem);
   });
 }
+
 
 map.on("click", onMapClick);
 
