@@ -196,31 +196,27 @@ button {
 }
 
 .tab {
-  flex: 1; 
-  display: flex; 
-  justify-content: center; 
-  align-items: center; 
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
   padding: 3px;
   border-right: 1px solid lightgrey;
   border-top: 1px solid lightgrey;
   border-bottom: 1px solid lightgrey;
   border-left: 1px solid lightgrey;
   cursor: pointer;
-  transition: background-color 0.3s ease, border-color 0.3s ease; 
+  transition: background-color 0.3s ease, border-color 0.3s ease;
 }
 
 .tab:hover {
-  background-color: lightgrey; 
+  background-color: lightgrey;
 }
 
 .tab.active {
-  background-color: white; 
+  background-color: white;
   border: none;
 }
-
-
-
-
 
 #map-container {
   height: 93vh;
@@ -230,7 +226,8 @@ button {
   border: 1px black;
   background-color: #f0efef;
   height: 30px;
-  overflow: auto;
+  overflow-x: hidden;
+  overflow-y: hidden;
   word-break: break-all;
   position: relative;
 }
@@ -318,7 +315,6 @@ button {
 .tip-item-closed {
   animation: shrinkHeight 0.5s ease-in-out forwards; /* Apply animation and keep the final state */
 }
-
 
 .col-1:hover .sidebar-text {
   display: block;
