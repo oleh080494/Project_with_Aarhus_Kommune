@@ -69,23 +69,61 @@ function generateSortingActionListeners() {
   let sortByRank = document.getElementById("sortByRank");
   let sortByStatus = document.getElementById("sortByStatus");
   let sortByTitle = document.getElementById("sortByTitle");
+  let arrowIcon1 = document.getElementById("arrowIcon1");
+  let arrowIcon2 = document.getElementById("arrowIcon2");
+  let arrowIcon3 = document.getElementById("arrowIcon3");
+  let arrowIcon4 = document.getElementById("arrowIcon4");
 
   sortByDate.addEventListener("click", function () {
+    if (arrowIcon2.src.includes("up.png")) {
+      arrowIcon2.src = "/static/images/down.png";
+    } else {
+      arrowIcon2.src = "/static/images/up.png";
+    }
     updateSorting("date");
     reloadMap();
   });
   sortByRank.addEventListener("click", function () {
+    if (arrowIcon1.src.includes("up.png")) {
+      arrowIcon1.src = "/static/images/down.png";
+    } else {
+      arrowIcon1.src = "/static/images/up.png";
+    }
     updateSorting("ranking");
     reloadMap();
   });
   sortByStatus.addEventListener("click", function () {
+    if (arrowIcon4.src.includes("up.png")) {
+      arrowIcon4.src = "/static/images/down.png";
+    } else {
+      arrowIcon4.src = "/static/images/up.png";
+    }
     updateSorting("status");
     reloadMap();
   });
   sortByTitle.addEventListener("click", function () {
+    if (arrowIcon3.src.includes("up.png")) {
+      arrowIcon3.src = "/static/images/down.png";
+    } else {
+      arrowIcon3.src = "/static/images/up.png";
+    }
     updateSorting("category");
     reloadMap();
   });
+}
+
+function changeImage() {
+  // Find billedet ved hjælp af dets id
+  var arrowIcon = document.getElementById("arrowIcon");
+
+  // Tjek billedets aktuelle kildesti
+  if (arrowIcon.src.includes("down.png")) {
+    // Hvis billedet er nedad, skift det til opad
+    arrowIcon.src = "/static/images/up.png";
+  } else {
+    // Ellers, skift det til nedad
+    arrowIcon.src = "/static/images/down.png";
+  }
 }
 
 function updateSorting(by) {
