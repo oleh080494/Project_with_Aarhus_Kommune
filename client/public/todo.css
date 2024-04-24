@@ -188,30 +188,42 @@ button {
   flex-direction: row;
 }
 
-.tabs-container {
-  margin-right: 20px;
-  margin-left: 10px;
-  width: auto;
-}
-
 .info-div {
   padding-bottom: 20px;
   cursor: pointer;
 }
 
-.tab {
-  padding-left: 5px;
-  padding-right: 5px;
-  border-radius: 5px;
-  margin-right: 25px;
-  cursor: pointer;
-  border: 1px black;
+.tab-container {
+  display: flex;
+  justify-content: flex-start;
 }
 
-.tab:hover, .tab.active {
-  background-color: lightgrey;
-  border-top: none;
+.tab {
+  flex: 1; 
+  display: flex; 
+  justify-content: center; 
+  align-items: center; 
+  padding: 3px;
+  border-right: 1px solid lightgrey;
+  border-top: 1px solid lightgrey;
+  border-bottom: 1px solid lightgrey;
+  border-left: 1px solid lightgrey;
+  cursor: pointer;
+  transition: background-color 0.3s ease, border-color 0.3s ease; 
 }
+
+.tab:hover {
+  background-color: lightgrey; 
+}
+
+.tab.active {
+  background-color: white; 
+  border: none;
+}
+
+
+
+
 
 #map-container {
   height: 93vh;
@@ -221,7 +233,6 @@ button {
   border: 1px black;
   background-color: #f0efef;
   height: 30px;
-  padding-left: 5px;
   overflow: auto;
   word-break: break-all;
   position: relative;

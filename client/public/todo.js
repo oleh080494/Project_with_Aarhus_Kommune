@@ -289,6 +289,7 @@ async function generateTipList() {
 infoDiv.addEventListener("click", function() {
   detailsDiv.style.display = detailsDiv.style.display == "none" ? "block" : "none";
   tabsContainer.style.display = tabsContainer.style.display == "none" ? "flex" : "none"; // Toggle tabs visibility
+  
   tipItem.classList.toggle("tip-item-clicked");
   if (detailsDiv.style.display == "block") {
     tipItem.classList.add("tip-item-clicked");
