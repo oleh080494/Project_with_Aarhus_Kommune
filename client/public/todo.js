@@ -356,12 +356,22 @@ async function generateTipList() {
   infoDiv.appendChild(categorySpan);
 
 
+  
   let statusSpan = document.createElement("span");
   statusSpan.classList.add("status");
-  statusSpan.textContent = list[0].status;
-  infoDiv.appendChild(statusSpan);
-  
+  if (tip["status"] === "uplanlagt") {
+    tipItem.appendChild(uplanlagtIcon);
+  } else if (tip["status"] === "startet") {
+    tipItem.appendChild(startetIcon);
+  } else {
+    tipItem.appendChild(godkendtIcon);
+  }
+  //statusSpan.textContent = tip["status"];
+  //tipItem.appendChild(statusSpan);
+
+
   tipItem.appendChild(infoDiv);
+
 
 
     let tabsContainer = document.createElement("div");
