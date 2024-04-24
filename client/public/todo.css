@@ -63,8 +63,6 @@ input[type="text"] {
 }
 
 .sort-options {
-  display: flex;
-  justify-content: center;
 }
 
 .sort-options button {
@@ -73,7 +71,7 @@ input[type="text"] {
   background-color: #d3d3d3;
   border: none;
   padding: 0px 0;
-  margin: 0 67px;
+  margin: 0px;
   cursor: pointer;
   border-radius: 4px;
   outline: none;
@@ -89,7 +87,6 @@ input[type="text"] {
 }
 
 .sort-options button span {
-  display: inline-block;
   color: black;
   padding: 5px 0px;
   margin: 0 0px;
@@ -356,4 +353,51 @@ button {
   right: 0;
   top: 0;
   padding-right: 10px;
+}
+
+.uplanlagtIcon {
+  height: 30px;
+  position: absolute;
+  right: 15px;
+  top: 15px;
+}
+
+.startetIcon {
+  height: 30px;
+  position: absolute;
+  right: 15px;
+  top: 15px;
+}
+
+.godkendtIcon {
+  height: 30px;
+  position: absolute;
+  right: 15px;
+  top: 15px;
+}
+
+#markerBtn {
+  height: 60px;
+}
+
+#markerImg {
+  object-fit: cover;
+  overflow: hidden;
+  height: 100px;
+  margin: 10px;
+}
+
+.imageRow {
+  background-color: rgb(215, 211, 215) !important;
+}
+
+.sorting {
+  display: flex;
+  align-items: center;
+}
+.arrow-down {
+  width: 15px;
+  height: 10px;
+  margin-left: 3px;
+  position: relative;
 }

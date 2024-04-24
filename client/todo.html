@@ -28,35 +28,57 @@
                 <div class="row">
                     <div class="col-1" id="sidebar" style="background-color: #d3d3d3;">
                         <div class="sidebar-icon-text">
-                        <img class="icons" src="/static/images/uplanlagt.png">
-                        <span class="sidebar-text">Uplanlagt</span><span id="uplanlagtCount" class="number"></span> </div>
-                        <div class="sidebar-icon-text"> 
-                        <img class="icons" src="/static/images/planlagt.png">
-                        <span class="sidebar-text">Planlagt</span> </div>
+                            <img class="icons" id="uplanlagt" src="/static/images/uplanlagt.png">
+                            <span class="sidebar-text">Uplanlagt</span><span id="uplanlagtCount" class="number"></span>
+                        </div>
                         <div class="sidebar-icon-text">
-                        <img class="icons" src="/static/images/startet.png">
-                        <span class="sidebar-text">Startet</span><span id="startetCount" class="number"></span> </div>
+                            <img class="icons" src="/static/images/planlagt.png">
+                            <span class="sidebar-text">Planlagt</span>
+                        </div>
                         <div class="sidebar-icon-text">
-                        <img class="icons" src="/static/images/stoppet.png">
-                        <span class="sidebar-text">Stoppet</span> </div>
+                            <img class="icons" id="startet" src="/static/images/startet.png">
+                            <span class="sidebar-text">Startet</span><span id="startetCount" class="number"></span>
+                        </div>
                         <div class="sidebar-icon-text">
-                        <img class="icons" src="/static/images/udfort.png">
-                        <span class="sidebar-text">Udført</span> </div>
+                            <img class="icons" src="/static/images/stoppet.png">
+                            <span class="sidebar-text">Stoppet</span>
+                        </div>
                         <div class="sidebar-icon-text">
-                        <img class="icons" src="/static/images/godkendt.png">
-                        <span class="sidebar-text">Godkendt</span><span id="godkendtCount" class="number"></span> </div>
+                            <img class="icons" src="/static/images/udfort.png">
+                            <span class="sidebar-text">Udført</span>
+                        </div>
                         <div class="sidebar-icon-text">
-                        <img class="icons" src="/static/images/aflyst.png">                    
-                        <span class="sidebar-text">Aflyst</span> </div>
+                            <img class="icons" id="godkendt" src="/static/images/godkendt.png">
+                            <span class="sidebar-text">Godkendt</span><span id="godkendtCount" class="number"></span>
+                        </div>
+                        <div class="sidebar-icon-text">
+                            <img class="icons" src="/static/images/aflyst.png">
+                            <span class="sidebar-text">Aflyst</span>
+                        </div>
                     </div>
                     <div class="col-11" id="listArea">
                         <div class="row">
                             <div class="sort-bar">
                                 <div class="sort-options">
-                                    <button id="sortByRank"><span>Rangering</span></button>
-                                    <button id="sortByDate"><span>Oprettelsesdato</span></button>
-                                    <button id="sortByTitle"><span>Titel</span></button>
-                                    <button id="sortByStatus"><span>Status</span></button>
+                                    <div class="row">
+                                        <div class="col-3 text-center">
+                                            <button id="sortByRank"><span class="sorting">Rangering <img class="arrow-down" src="/static/images/down.png"></span></button>
+                                        </div>
+                                        <div class="col-3 text-center">
+                                            <button id="sortByDate"><span class="sorting">Oprettelsesdato <img class="arrow-down" src="/static/images/down.png"></span></button>
+                                        </div>
+                                        <div class="col-3 text-center">
+                                            <button id="sortByTitle"><span class="sorting">Titel <img class="arrow-down" src="/static/images/down.png"></span></button>
+                                        </div>
+                                        <div class="col-3 text-center">
+                                            <button id="sortByStatus"><span class="sorting">Status <img class="arrow-down" src="/static/images/down.png"></span></button>
+                                        </div>
+                                        
+                                        
+                                        
+                                        
+                                    </div>
+                                    
                                 </div>
                             </div>
                         </div>
@@ -72,9 +94,12 @@
         </div>
     </div>
 
+    
 
-    
-    
+
+
+
+
 
     <!-- Trigger/Open The Modal -->
 
@@ -99,10 +124,10 @@
                         <option value="fortov">Fortov</option>
                         <option value="park">Park</option>
                         <option value="andet">Andet</option>
-                    </select>  
+                    </select>
                 </form>
             </div>
-            
+
             <textarea id="description" placeholder="Beskrivelse"></textarea>
             <div class="modal-footer">
                 <button type="button" class="btn btn-success" id="addButton">Tilføj borgertip</button>
