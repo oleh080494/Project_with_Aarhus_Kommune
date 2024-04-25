@@ -357,8 +357,8 @@ button {
   align-items: center;
 }
 .arrows {
-  width: 20px;
-  height: 15px;
+  width: 15px;
+  height: 10px;
   margin-left: 3px;
   position: relative;
 }
