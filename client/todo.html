@@ -28,8 +28,12 @@
             <div class="col-6" id="list-container">
                 <div class="row">
                     <div class="col-1" id="sidebar" style="background-color: #d3d3d3;">
-                        <div class="sidebar-icon-text" id="uplanlagt">
-                            <img class="icons" src="/static/images/uplanlagt.png">
+                        <div class="sidebar-icon-text">
+                            <img class="icons"  src="/static/images/all.png">
+                            <span class="sidebar-text">Alle</span><span id="alle" class="number"></span>
+                        </div>
+                        <div class="sidebar-icon-text">
+                            <img class="icons" id="uplanlagt" src="/static/images/uplanlagt.png">
                             <span class="sidebar-text">Uplanlagt</span><span id="uplanlagtCount" class="number"></span>
                         </div>
                         <div class="sidebar-icon-text">
@@ -63,16 +67,16 @@
                                 <div class="sort-options">
                                     <div class="row">
                                         <div class="col-3 text-center">
-                                            <button id="sortByRank"><span class="sorting">Rangering <i class="fa-solid fa-sort"></i></span></button>
+                                            <button id="sortByRank"><span class="sorting">Rangering <img id="arrowIcon1" class="arrows" src="/static/images/arrows.png"></span></button>
                                         </div>
                                         <div class="col-3 text-center">
-                                            <button id="sortByDate"><span class="sorting">Oprettelsesdato <img class="arrow-down" src="/static/images/down.png"></span></button>
+                                            <button id="sortByDate"><span class="sorting">Oprettelsesdato <img id="arrowIcon2" class="arrows" src="/static/images/arrows.png"></span></button>
                                         </div>
                                         <div class="col-3 text-center">
-                                            <button id="sortByTitle"><span class="sorting">Titel <img class="arrow-down" src="/static/images/down.png"></span></button>
+                                            <button id="sortByTitle"><span class="sorting">Titel <img id="arrowIcon3" class="arrows" src="/static/images/arrows.png"></span></button>
                                         </div>
                                         <div class="col-3 text-center">
-                                            <button id="sortByStatus"><span class="sorting">Status <img class="arrow-down" src="/static/images/down.png"></span></button>
+                                            <button id="sortByStatus"><span class="sorting">Status <img id="arrowIcon4" class="arrows" src="/static/images/arrows.png"></span></button>
                                         </div>
                                         
                                         

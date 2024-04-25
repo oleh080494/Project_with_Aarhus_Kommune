@@ -404,7 +404,7 @@ button {
   display: flex;
   align-items: center;
 }
-.arrow-down {
+.arrows {
   width: 15px;
   height: 10px;
   margin-left: 3px;
