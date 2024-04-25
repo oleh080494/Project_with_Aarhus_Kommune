@@ -112,20 +112,6 @@ function generateSortingActionListeners() {
   });
 }
 
-function changeImage() {
-  // Find billedet ved hjælp af dets id
-  var arrowIcon = document.getElementById("arrowIcon");
-
-  // Tjek billedets aktuelle kildesti
-  if (arrowIcon.src.includes("down.png")) {
-    // Hvis billedet er nedad, skift det til opad
-    arrowIcon.src = "/static/images/up.png";
-  } else {
-    // Ellers, skift det til nedad
-    arrowIcon.src = "/static/images/down.png";
-  }
-}
-
 function updateSorting(by) {
   if (sortingBy === by) {
     if (sortingDirection === "up") {
@@ -202,6 +188,10 @@ addButton.addEventListener("click", function () {
 });
 
 function placeNumbersOnMap() {
+  let alleCount = tipList.length;
+  let alleCountElement = document.getElementById("alle");
+  alleCountElement.innerHTML = alleCount;
+
   let uplanlagtItems = tipList.filter((item) => item.status === "uplanlagt");
   let uplanlagtCount = uplanlagtItems.length;
   let uplanlagtCountElement = document.getElementById("uplanlagtCount");
