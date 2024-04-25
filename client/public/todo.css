@@ -187,7 +187,6 @@ button {
 
 .info-div {
   padding-bottom: 20px;
-  cursor: pointer;
 }
 
 .tab-container {
@@ -240,6 +239,11 @@ button {
   background-color: #ffffff; /* Set color for even list items */
 }
 
+#tipsList li:hover {
+  background-color:#d7d6d6 !important;
+  transition: background-color 0.4s ease
+}
+
 #listArea {
   height: 93vh;
   position: absolute;
@@ -266,6 +270,11 @@ button {
   color: rgb(88, 87, 87);
   padding-left: 20px;
   animation: fadeIn 0.5s ease-in-out forwards; /* Apply fade-in animation */
+}
+
+.sidebar-icon-text:hover{
+  background-color: #bbb;
+  transition: background-color 0.3s ease
 }
 
 @keyframes fadeIn {
