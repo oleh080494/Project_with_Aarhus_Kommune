@@ -356,9 +356,9 @@ button {
   display: flex;
   align-items: center;
 }
-.arrow-down {
-  width: 15px;
-  height: 10px;
+.arrows {
+  width: 20px;
+  height: 15px;
   margin-left: 3px;
   position: relative;
 }
