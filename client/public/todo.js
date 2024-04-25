@@ -251,8 +251,8 @@ async function placeTipsOnMap() {
 
 function formatDate(dateString) {
   let date = new Date(dateString);
-  let options = { day: 'numeric', month: 'long', year: 'numeric' };
-  return date.toLocaleDateString('en-US', options);
+  let options = { day: "numeric", month: "long", year: "numeric" };
+  return date.toLocaleDateString("en-US", options);
 }
 
 function createPopUpHTML(category, description, author, status, date) {
@@ -359,7 +359,7 @@ function generateTipList() {
             <p>${list.length}</p>
         </div>
         <div class="col-3 tipDate text-center">
-            <p class="tipDate">${tip["date"]}</p>
+            <p class="tipDate">${formatDate(tip["date"])}</p>
         </div>
         <div class="col-3 tipCategory text-center">
             <p>${tip["category"]}</p>
@@ -378,11 +378,6 @@ function generateTipList() {
 
     let tipStatus = tipItem.querySelector(".tipStatus");
     console.log(tipStatus);
-
-    let categorySpan = document.createElement("span");
-    categorySpan.classList.add("category");
-    categorySpan.textContent = list[0].category;
-    infoDiv.appendChild(categorySpan);
 
     if (tip["status"] === "uplanlagt") {
       tipStatus.appendChild(uplanlagtIcon);
@@ -420,7 +415,7 @@ function generateTipList() {
     tipItem.appendChild(detailsDiv);
 
     // Add a click event listener to the toggleButton
-    infoDiv.addEventListener("click", function () {
+    tipItem.addEventListener("click", function () {
       detailsDiv.style.display =
         detailsDiv.style.display == "none" ? "block" : "none";
       tabsContainer.style.display =
