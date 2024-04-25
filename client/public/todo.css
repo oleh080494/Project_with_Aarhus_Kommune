@@ -11,6 +11,7 @@ body {
   height: auto;
   margin-top: 20px;
   margin-bottom: 20px;
+  margin-left: 12px;
 }
 
 .top-bar {
@@ -240,8 +241,8 @@ button {
 }
 
 #tipsList li:hover {
-  background-color:#d7d6d6 !important;
-  transition: background-color 0.4s ease
+  background-color: #d7d6d6 !important;
+  transition: background-color 0.4s ease;
 }
 
 #listArea {
@@ -257,6 +258,7 @@ button {
   border-right: 1px solid grey;
   transition: width 0.3s;
   z-index: 1000;
+  padding: 0px;
 }
 .sidebar-icon-text {
   display: flex;
@@ -272,9 +274,9 @@ button {
   animation: fadeIn 0.5s ease-in-out forwards; /* Apply fade-in animation */
 }
 
-.sidebar-icon-text:hover{
+.sidebar-icon-text:hover {
   background-color: #bbb;
-  transition: background-color 0.3s ease
+  transition: background-color 0.3s ease;
 }
 
 @keyframes fadeIn {
@@ -290,6 +292,7 @@ button {
   display: none;
   z-index: 1;
   align-items: end;
+  margin-right: 10px;
   position: absolute;
   right: 0;
   border-radius: 10px;
