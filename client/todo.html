@@ -6,6 +6,7 @@
         integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
         integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script src="https://kit.fontawesome.com/19613c9af9.js" crossorigin="anonymous"></script>
 
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
@@ -62,7 +63,7 @@
                                 <div class="sort-options">
                                     <div class="row">
                                         <div class="col-3 text-center">
-                                            <button id="sortByRank"><span class="sorting">Rangering <img class="arrow-down" src="/static/images/down.png"></span></button>
+                                            <button id="sortByRank"><span class="sorting">Rangering <i class="fa-solid fa-sort"></i></span></button>
                                         </div>
                                         <div class="col-3 text-center">
                                             <button id="sortByDate"><span class="sorting">Oprettelsesdato <img class="arrow-down" src="/static/images/down.png"></span></button>
@@ -94,6 +95,24 @@
         </div>
     </div>
 
+    <div class="row tipInfo">
+        <div class="col-3 tipData">
+            <p></p>
+        </div>
+        <div class="col-3 tipDate">
+            <p class="tipDate"></p>
+        </div>
+        <div class="col-3 tipCategory">
+            <p ></p>
+        </div>
+        <div class="col-3 tipStatus">
+            <p></p>
+        </div>
+    </div>
+    <div class="row tabs"></div>
+    <div class="row underTip">
+        <div class="row"></div>
+    </div>
     
 
 
