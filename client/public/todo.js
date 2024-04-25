@@ -225,11 +225,13 @@ async function placeTipsOnMap() {
     tipList.forEach((tip) => {
       let list = tip["list"];
       let status = tip["status"];
+      let formattedDate = formatDate(tip["date"]);
       text = createPopUpHTML(
         tip["category"],
         list[0].description,
         list[0].author,
-        tip["status"]
+        tip["status"],
+        formattedDate
       );
       let marker;
       if (status == "startet") {
@@ -255,34 +257,39 @@ async function placeTipsOnMap() {
   }
 }
 
-function createPopUpHTML(category, description, author, status) {
-  text = `<div class="container-fluid">
+function formatDate(dateString) {
+  let date = new Date(dateString);
+  let options = { day: "numeric", month: "long", year: "numeric" };
+  return date.toLocaleDateString("en-US", options);
+}
+
+function createPopUpHTML(category, description, author, status, date) {
+  text = `<div class="container-fluid" style="width: 500px;">
   <div class="row">
-      <div class="col-8">
+      <div class="col-4">
           <div class="row">
               <p>${category}</p>
           </div>
       </div>
-      <div class="col-4">
+      <div class="col-8">
           <div class="row">
-              <p>23.04.2024</p>
+              <p>${date}</p>
           </div>
-
       </div>
   </div>
-  <div class="row imageRow">
-      <div class="col-6">
+  <div class="row imageRow" id="tipBubble">
+      <div class="col-7">
           <div class="row">
               <p>${description}</p>
           </div>
       </div>
-      <div class="col-6">
+      <div class="col-5">
           <div class="row">
             <img id="markerImg" src="static/images/park.png" alt="Park Image">
           </div>
       </div>
   </div>
-  <div class="row">
+  <div class="row" id="tipBubble">
       <div class="col-8">
           <div class="row">
               <p>- ${author}</p>
@@ -332,7 +339,7 @@ async function groupTipsOnMap(dist) {
   placeTipsOnMap(data);
 }
 
-async function generateTipList() {
+function generateTipList() {
   let tipsList = document.getElementById("tipsList");
   tipsList.innerHTML = "";
   tipList.forEach((tip) => {
@@ -352,35 +359,77 @@ async function generateTipList() {
     let tipItem = document.createElement("li");
     tipItem.classList.add("tip");
     tipItem.style.height = "60px";
+    let tipRow = document.createElement("div");
+    tipRow.classList.add("row");
 
-    let categorySpan = document.createElement("span");
-    categorySpan.classList.add("category");
-    categorySpan.textContent = list[0].category;
-    tipItem.appendChild(categorySpan);
+    let text = `<div class="row tipInfo">
+        <div class="col-3 tipData text-center">
+            <p>${list.length}</p>
+        </div>
+        <div class="col-3 tipDate text-center">
+            <p class="tipDate">${formatDate(tip["date"])}</p>
+        </div>
+        <div class="col-3 tipCategory text-center">
+            <p>${tip["category"]}</p>
+        </div>
+        <div class="col-3 tipStatus text-center" align="center"></div>
+    </div>
+    <div class="row tabs"></div>
+    <div class="row underTip">
+        <div class="row"></div>
+    </div>`;
 
-    let statusSpan = document.createElement("span");
-    statusSpan.classList.add("status");
+    tipItem.innerHTML = text;
+
+    let infoDiv = document.createElement("div");
+    infoDiv.classList.add("info-div");
+
+    let tipStatus = tipItem.querySelector(".tipStatus");
+    console.log(tipStatus);
+
     if (tip["status"] === "uplanlagt") {
-      tipItem.appendChild(uplanlagtIcon);
+      tipStatus.appendChild(uplanlagtIcon);
     } else if (tip["status"] === "startet") {
-      tipItem.appendChild(startetIcon);
+      tipStatus.appendChild(startetIcon);
     } else {
-      tipItem.appendChild(godkendtIcon);
+      tipStatus.appendChild(godkendtIcon);
     }
     //statusSpan.textContent = tip["status"];
     //tipItem.appendChild(statusSpan);
 
+    tipItem.appendChild(infoDiv);
+
+    let tabsContainer = document.createElement("div");
+    tabsContainer.classList.add("tabs-container");
+    tabsContainer.style.display = "flex";
+    tabsContainer.style.display = "none";
+
+    for (let i = 0; i < list.length; i++) {
+      let tab = document.createElement("div");
+      tab.classList.add("tab");
+      tab.textContent = `BorgerTip ${i + 1}`;
+      tab.addEventListener("click", (event) => {
+        event.stopPropagation();
+        detailsDiv.innerHTML = `<div class="description" id="descriptionBox"><b>${list[i].description}<b></div> - Insendt af ${list[i].author}`;
+      });
+      tabsContainer.appendChild(tab);
+    }
+    tipItem.appendChild(tabsContainer);
+
     let detailsDiv = document.createElement("div");
     detailsDiv.classList.add("details");
     detailsDiv.style.display = "none";
-    detailsDiv.innerHTML = `<b>${list[0].description}<b> - Insendt af ${list[0].author}`;
+    detailsDiv.innerHTML = `<div class="description" id="descriptionBox"><b>${list[0].description}<b></div> - Insendt af ${list[0].author}`;
     tipItem.appendChild(detailsDiv);
 
+    // Add a click event listener to the toggleButton
     tipItem.addEventListener("click", function () {
       detailsDiv.style.display =
         detailsDiv.style.display == "none" ? "block" : "none";
+      tabsContainer.style.display =
+        tabsContainer.style.display == "none" ? "flex" : "none"; // Toggle tabs visibility
+
       tipItem.classList.toggle("tip-item-clicked");
-      // Toggle height of tipItem
       if (detailsDiv.style.display == "block") {
         tipItem.classList.add("tip-item-clicked");
         tipItem.classList.remove("tip-item-closed");
