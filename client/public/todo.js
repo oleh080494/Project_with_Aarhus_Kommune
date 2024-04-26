@@ -132,6 +132,7 @@ function onMapClick(e) {
     icon: uplanlagtMarker,
   });
   currentMarker = marker;
+  currentMarker.addTo(map);
 }
 
 addButton.addEventListener("click", function () {
@@ -385,7 +386,6 @@ function generateTipList() {
     infoDiv.classList.add("info-div");
 
     let tipStatus = tipItem.querySelector(".tipStatus");
-    console.log(tipStatus);
 
     if (tip["status"] === "uplanlagt") {
       tipStatus.appendChild(uplanlagtIcon);
@@ -455,13 +455,20 @@ var btn = document.getElementById("myBtn");
 
 // Get the <span> element that closes the modal
 var span = document.getElementsByClassName("close")[0];
-var cancel = document.getElementById("cancelButton");
+var cancel = document.getElementById("cancelModalButton");
+
 // When the user clicks on <span> (x), close the modal
+
+closeModal.onclick = function () {
+  modal.style.display = "none";
+};
 span.onclick = function () {
   modal.style.display = "none";
+  map.removeLayer(currentMarker);
 };
 cancel.onclick = function () {
   modal.style.display = "none";
+  map.removeLayer(currentMarker);
 };
 
 // When the user clicks anywhere outside of the modal, close it
