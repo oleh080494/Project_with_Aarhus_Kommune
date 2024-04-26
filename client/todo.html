@@ -20,6 +20,7 @@
 </head>
 
 <body>
+    <img src="/static/images/compas.png" alt="compas" class="compas" id="compas">
     <div class="container-fluid">
         <div class="row">
             <div class="top-bar">
@@ -28,12 +29,12 @@
             <div class="col-6" id="list-container">
                 <div class="row">
                     <div class="col-1" id="sidebar" style="background-color: #d3d3d3;">
-                        <div class="sidebar-icon-text">
-                            <img class="icons"  src="/static/images/all.png">
+                        <div class="sidebar-icon-text" id="alle-button">
+                            <img class="icons" src="/static/images/all.png">
                             <span class="sidebar-text">Alle</span><span id="alle" class="number"></span>
                         </div>
-                        <div class="sidebar-icon-text">
-                            <img class="icons" id="uplanlagt" src="/static/images/uplanlagt.png">
+                        <div class="sidebar-icon-text" id="uplanlagt">
+                            <img class="icons" src="/static/images/uplanlagt.png">
                             <span class="sidebar-text">Uplanlagt</span><span id="uplanlagtCount" class="number"></span>
                         </div>
                         <div class="sidebar-icon-text">
@@ -41,7 +42,7 @@
                             <span class="sidebar-text">Planlagt</span>
                         </div>
                         <div class="sidebar-icon-text" id="startet">
-                            <img class="icons"  src="/static/images/startet.png">
+                            <img class="icons" src="/static/images/startet.png">
                             <span class="sidebar-text">Startet</span><span id="startetCount" class="number"></span>
                         </div>
                         <div class="sidebar-icon-text">
@@ -53,7 +54,7 @@
                             <span class="sidebar-text">Udført</span>
                         </div>
                         <div class="sidebar-icon-text" id="godkendt">
-                            <img class="icons"  src="/static/images/godkendt.png">
+                            <img class="icons" src="/static/images/godkendt.png">
                             <span class="sidebar-text">Godkendt</span><span id="godkendtCount" class="number"></span>
                         </div>
                         <div class="sidebar-icon-text">
@@ -73,17 +74,19 @@
                                             <button id="sortByDate"><span class="sorting">Oprettelsesdato <img id="arrowIcon2" class="arrows" src="/static/images/arrows.png"></span></button>
                                         </div>
                                         <div class="col-3 text-center">
-                                            <button id="sortByTitle"><span class="sorting">Titel <img id="arrowIcon3" class="arrows" src="/static/images/arrows.png"></span></button>
+                                            <button id="sortByTitle"><span class="sorting">Titel <img id="arrowIcon3"
+                                                        class="arrows" src="/static/images/arrows.png"></span></button>
                                         </div>
                                         <div class="col-3 text-center">
-                                            <button id="sortByStatus"><span class="sorting">Status <img id="arrowIcon4" class="arrows" src="/static/images/arrows.png"></span></button>
+                                            <button id="sortByStatus"><span class="sorting">Status <img id="arrowIcon4"
+                                                        class="arrows" src="/static/images/arrows.png"></span></button>
                                         </div>
-                                        
-                                        
-                                        
-                                        
+
+
+
+
                                     </div>
-                                    
+
                                 </div>
                             </div>
                         </div>
@@ -107,7 +110,7 @@
             <p class="tipDate"></p>
         </div>
         <div class="col-3 tipCategory">
-            <p ></p>
+            <p></p>
         </div>
         <div class="col-3 tipStatus">
             <p></p>
@@ -117,7 +120,7 @@
     <div class="row underTip">
         <div class="row"></div>
     </div>
-    
+
 
 
 
@@ -134,7 +137,7 @@
             <div class="modal-header">
                 <h5 class="modal-title">Tilføj et Borgertip</h5>
                 <span>
-                    <div class="close">&times;</div>
+                    <div class="close" id="closeModal">&times;</div>
                 </span>
             </div>
             <div class="input-container">
@@ -153,8 +156,11 @@
 
             <textarea id="description" placeholder="Beskrivelse"></textarea>
             <div class="modal-footer">
+                <div id="errorMessage" style="display: none;">
+                    <p>Udfyld alle felter</p>
+                </div>
                 <button type="button" class="btn btn-success" id="addButton">Tilføj borgertip</button>
-                <button type="button" class="btn btn-secondary" id="cancelButton">Fortryd</button>
+                <button type="button" class="btn btn-secondary" id="cancelModalButton">Fortryd</button>
             </div>
         </div>
 

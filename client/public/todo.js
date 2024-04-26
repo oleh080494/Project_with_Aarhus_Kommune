@@ -5,6 +5,8 @@ let todoList = document.querySelector("ul");
 let tipList;
 let markers = [];
 
+let prevSort = document.getElementById("sortByDate");
+
 let sortingStatus = "all";
 let sortingBy = "date";
 let sortingDirection = "down";
@@ -76,18 +78,30 @@ function generateSortingActionListeners() {
 
   sortByDate.addEventListener("click", function () {
     updateSorting("date");
+    prevSort.classList.remove("currentSort");
+    sortByDate.classList.add("currentSort");
+    prevSort = sortByDate;
     reloadMap();
   });
   sortByRank.addEventListener("click", function () {
     updateSorting("ranking");
+    prevSort.classList.remove("currentSort");
+    sortByRank.classList.add("currentSort");
+    prevSort = sortByRank;
     reloadMap();
   });
   sortByStatus.addEventListener("click", function () {
     updateSorting("status");
+    prevSort.classList.remove("currentSort");
+    sortByStatus.classList.add("currentSort");
+    prevSort = sortByStatus;
     reloadMap();
   });
   sortByTitle.addEventListener("click", function () {
     updateSorting("category");
+    prevSort.classList.remove("currentSort");
+    sortByTitle.classList.add("currentSort");
+    prevSort = sortByTitle;
     reloadMap();
   });
 }
@@ -105,12 +119,20 @@ function updateSorting(by) {
 }
 
 function generateSideBarActionListeners() {
+  let alle = document.getElementById("alle-button");
+  alle.addEventListener("click", function () {
+    sortingStatus = "all";
+    console.log("sorting by" + sortingStatus);
+    reloadMap();
+  });
+
   let uplanlagt = document.getElementById("uplanlagt");
   uplanlagt.addEventListener("click", function () {
     sortingStatus = "uplanlagt";
     console.log("sorting by" + sortingStatus);
     reloadMap();
   });
+
   let godkendt = document.getElementById("godkendt");
   godkendt.addEventListener("click", function () {
     sortingStatus = "godkendt";
@@ -132,6 +154,8 @@ function onMapClick(e) {
     icon: uplanlagtMarker,
   });
   currentMarker = marker;
+  currentMarker.addTo(map);
+  document.getElementById("errorMessage").style.display = "none";
 }
 
 addButton.addEventListener("click", function () {
@@ -139,6 +163,13 @@ addButton.addEventListener("click", function () {
   let category = document.getElementById("category").value;
   let description = document.getElementById("description").value;
   let author = document.getElementById("author").value;
+
+  if (author == "" || description == "" || category == "") {
+    document.getElementById("errorMessage").style.display = "block";
+    return;
+  } else {
+    document.getElementById("errorMessage").style.display = "none";
+  }
 
   // Add a marker to the map with the provided title and description
   currentMarker.addTo(map);
@@ -159,7 +190,7 @@ addButton.addEventListener("click", function () {
   modal.style.display = "none";
 
   // Clear the input fields
-  document.getElementById("category").value = "";
+  document.getElementById("category").value = "lys";
   document.getElementById("description").value = "";
   document.getElementById("author").value = "";
 
@@ -387,7 +418,6 @@ function generateTipList() {
     infoDiv.classList.add("info-div");
 
     let tipStatus = tipItem.querySelector(".tipStatus");
-    console.log(tipStatus);
 
     if (tip["status"] === "uplanlagt") {
       tipStatus.appendChild(uplanlagtIcon);
@@ -457,13 +487,20 @@ var btn = document.getElementById("myBtn");
 
 // Get the <span> element that closes the modal
 var span = document.getElementsByClassName("close")[0];
-var cancel = document.getElementById("cancelButton");
+var cancel = document.getElementById("cancelModalButton");
+
 // When the user clicks on <span> (x), close the modal
+
+closeModal.onclick = function () {
+  modal.style.display = "none";
+};
 span.onclick = function () {
   modal.style.display = "none";
+  map.removeLayer(currentMarker);
 };
 cancel.onclick = function () {
   modal.style.display = "none";
+  map.removeLayer(currentMarker);
 };
 
 // When the user clicks anywhere outside of the modal, close it
