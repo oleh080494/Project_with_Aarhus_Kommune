@@ -264,7 +264,7 @@ function formatDate(dateString) {
 }
 
 function createPopUpHTML(category, description, author, status, date) {
-  text = `<div class="container-fluid" style="width: 500px;">
+  text = `<div class="container-fluid" style="width: 500px; ">
   <div class="row">
       <div class="col-4">
           <div class="row">
@@ -363,16 +363,18 @@ function generateTipList() {
     tipRow.classList.add("row");
 
     let text = `<div class="row tipInfo">
-        <div class="col-3 tipData text-center">
+        <div class="col-2 tipData text-center" style="margin-top:15px;">
             <p>${list.length}</p>
         </div>
-        <div class="col-3 tipDate text-center">
-            <p class="tipDate">${formatDate(tip["date"])}</p>
+        <div class="col-4 tipDate text-center">
+            <p class="tipDate" style="margin-top:15px;">${formatDate(
+              tip["date"]
+            )}</p>
         </div>
-        <div class="col-3 tipCategory text-center">
+        <div class="col-3 tipCategory text-center" style="margin-top:15px;">
             <p>${tip["category"]}</p>
         </div>
-        <div class="col-3 tipStatus text-center" align="center"></div>
+        <div class="col-3 tipStatus text-center" ></div>
     </div>
     <div class="row tabs"></div>
     <div class="row underTip">
@@ -410,7 +412,7 @@ function generateTipList() {
       tab.textContent = `BorgerTip ${i + 1}`;
       tab.addEventListener("click", (event) => {
         event.stopPropagation();
-        detailsDiv.innerHTML = `<div class="description" id="descriptionBox"><b>${list[i].description}<b></div> - Insendt af ${list[i].author}`;
+        detailsDiv.innerHTML = `<div class="description" id="descriptionBox"><b>${list[i].description}<b></div> - Indsendt af ${list[i].author}`;
       });
       tabsContainer.appendChild(tab);
     }
@@ -419,7 +421,7 @@ function generateTipList() {
     let detailsDiv = document.createElement("div");
     detailsDiv.classList.add("details");
     detailsDiv.style.display = "none";
-    detailsDiv.innerHTML = `<div class="description" id="descriptionBox"><b>${list[0].description}<b></div> - Insendt af ${list[0].author}`;
+    detailsDiv.innerHTML = `<div class="description" id="descriptionBox"><b>${list[0].description}<b></div> - Indsendt af ${list[0].author}`;
     tipItem.appendChild(detailsDiv);
 
     // Add a click event listener to the toggleButton

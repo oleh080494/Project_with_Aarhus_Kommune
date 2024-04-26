@@ -63,9 +63,8 @@ input[type="text"] {
   background-color: lightgrey;
 }
 
-.sort-options {
+.descriptionBox {
 }
-
 .sort-options button {
   font-size: small;
   color: black;
