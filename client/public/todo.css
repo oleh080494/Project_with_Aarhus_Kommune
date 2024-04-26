@@ -408,6 +408,13 @@ button {
   display: flex;
   align-items: center;
 }
+
+.currentSort {
+  background-color: rgb(111, 101, 101) !important;
+  border-radius: 10px !important;
+  border: 5px !important;
+}
+
 .arrows {
   width: 15px;
   height: 10px;
@@ -421,13 +428,21 @@ button {
 }
 
 @keyframes shake {
-  0%, 100% {
+  0%,
+  100% {
     transform: translateX(0); /* Start and end position */
   }
-  10%, 30%, 50%, 70%, 90% {
+  10%,
+  30%,
+  50%,
+  70%,
+  90% {
     transform: translateX(-5px); /* Shake left */
   }
-  20%, 40%, 60%, 80% {
+  20%,
+  40%,
+  60%,
+  80% {
     transform: translateX(5px); /* Shake right */
   }
 }

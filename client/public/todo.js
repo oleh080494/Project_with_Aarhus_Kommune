@@ -5,6 +5,8 @@ let todoList = document.querySelector("ul");
 let tipList;
 let markers = [];
 
+let prevSort = document.getElementById("sortByDate");
+
 let sortingStatus = "all";
 let sortingBy = "date";
 let sortingDirection = "down";
@@ -76,18 +78,30 @@ function generateSortingActionListeners() {
 
   sortByDate.addEventListener("click", function () {
     updateSorting("date");
+    prevSort.classList.remove("currentSort");
+    sortByDate.classList.add("currentSort");
+    prevSort = sortByDate;
     reloadMap();
   });
   sortByRank.addEventListener("click", function () {
     updateSorting("ranking");
+    prevSort.classList.remove("currentSort");
+    sortByRank.classList.add("currentSort");
+    prevSort = sortByRank;
     reloadMap();
   });
   sortByStatus.addEventListener("click", function () {
     updateSorting("status");
+    prevSort.classList.remove("currentSort");
+    sortByStatus.classList.add("currentSort");
+    prevSort = sortByStatus;
     reloadMap();
   });
   sortByTitle.addEventListener("click", function () {
     updateSorting("category");
+    prevSort.classList.remove("currentSort");
+    sortByTitle.classList.add("currentSort");
+    prevSort = sortByTitle;
     reloadMap();
   });
 }
