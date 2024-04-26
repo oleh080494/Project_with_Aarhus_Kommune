@@ -232,6 +232,16 @@ button {
   position: relative;
 }
 
+#compas {
+  position: absolute;
+  top: 50px;
+  right: 0;
+  padding: 10px;
+  z-index: 100000000;
+  width: 80px;
+  height: 80px;
+}
+
 #tipsList li:nth-child(odd) {
   background-color: #f0efef; /* Set color for odd list items */
 }
