@@ -105,12 +105,20 @@ function updateSorting(by) {
 }
 
 function generateSideBarActionListeners() {
+  let alle = document.getElementById("alle-button");
+  alle.addEventListener("click", function () {
+    sortingStatus = "all";
+    console.log("sorting by" + sortingStatus);
+    reloadMap();
+  });
+  
   let uplanlagt = document.getElementById("uplanlagt");
   uplanlagt.addEventListener("click", function () {
     sortingStatus = "uplanlagt";
     console.log("sorting by" + sortingStatus);
     reloadMap();
   });
+
   let godkendt = document.getElementById("godkendt");
   godkendt.addEventListener("click", function () {
     sortingStatus = "godkendt";
@@ -132,6 +140,7 @@ function onMapClick(e) {
     icon: uplanlagtMarker,
   });
   currentMarker = marker;
+  document.getElementById("errorMessage").style.display = "none";
 }
 
 addButton.addEventListener("click", function () {
@@ -139,6 +148,13 @@ addButton.addEventListener("click", function () {
   let category = document.getElementById("category").value;
   let description = document.getElementById("description").value;
   let author = document.getElementById("author").value;
+
+  if(author == "" || description == "" || category == ""){
+    document.getElementById("errorMessage").style.display = "block";
+    return;
+  } else {
+    document.getElementById("errorMessage").style.display = "none";
+  }
 
   // Add a marker to the map with the provided title and description
   currentMarker.addTo(map);
@@ -159,7 +175,7 @@ addButton.addEventListener("click", function () {
   modal.style.display = "none";
 
   // Clear the input fields
-  document.getElementById("category").value = "";
+  document.getElementById("category").value = "lys";
   document.getElementById("description").value = "";
   document.getElementById("author").value = "";
 
@@ -468,5 +484,6 @@ cancel.onclick = function () {
 window.onclick = function (event) {
   if (event.target == modal) {
     modal.style.display = "none";
+    
   }
 };
