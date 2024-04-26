@@ -420,9 +420,8 @@ button {
 }
 
 .currentSort {
-  background-color: rgb(111, 101, 101) !important;
-  border-radius: 10px !important;
-  border: 5px !important;
+  border-bottom: 2px solid black !important;
+  border-radius: 0px !important;
 }
 
 .arrows {

@@ -14,6 +14,8 @@ let sortingRange = "500";
 
 let addButton = document.getElementById("addButton");
 
+let markerMap;
+
 let currentMarker;
 
 const key = "PR3R7lVXPeqogGsuGs6t";
@@ -336,8 +338,18 @@ function createPopUpHTML(category, description, author, status, date) {
   return text;
 }
 
+function findMarker(lat, long) {
+  let marker = markers.find((marker) => {
+    let markerLat = marker.getLatLng().lat;
+    let markerLong = marker.getLatLng().lng;
+    return markerLat === lat && markerLong === long;
+  });
+  return marker;
+}
+
 function reloadMarkers() {
   markers.forEach((marker) => {
+    console.log(marker);
     map.removeLayer(marker);
   });
 
@@ -454,6 +466,10 @@ function generateTipList() {
 
     // Add a click event listener to the toggleButton
     tipItem.addEventListener("click", function () {
+      if (detailsDiv.style.display == "none") {
+        findMarker(list[0].lat, list[0].long).openPopup();
+        map.flyTo([list[0].lat, list[0].long], 14, { duration: 1 });
+      }
       detailsDiv.style.display =
         detailsDiv.style.display == "none" ? "block" : "none";
       tabsContainer.style.display =
