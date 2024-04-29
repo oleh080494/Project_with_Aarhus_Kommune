@@ -493,7 +493,7 @@ function generateTipList() {
   });
 }
 
-
+//dropdown menu
 let settingsButton = document.getElementById("settingsButton");
 let dropdownContent = document.getElementById("dropdownContent");
 
@@ -513,6 +513,34 @@ document.addEventListener("click", function (event) {
     dropdownContent.style.display = "none";
   }
 });
+
+//sliders
+var distanceSlider = document.getElementById("distanceSlider");
+var distanceValue = document.getElementById("distanceValue");
+var dateSlider = document.getElementById("dateSlider");
+var dateValue = document.getElementById("dateValue");
+
+function updateValueDisplay(slider, display) {
+  display.textContent = slider.value;
+}
+
+updateValueDisplay(distanceSlider, distanceValue);
+updateValueDisplay(dateSlider, dateValue);
+
+distanceSlider.addEventListener("input", function() {
+  updateValueDisplay(distanceSlider, distanceValue);
+  /* er ikk sikker på hvordan man ændrer backend værdier med sliders
+  sortingRange = distanceValue;
+  console.log(sortingRange);
+  reloadMap();
+  */
+});
+
+dateSlider.addEventListener("input", function() {
+  updateValueDisplay(dateSlider, dateValue);
+});
+
+
 
 
 map.on("click", onMapClick);

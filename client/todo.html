@@ -26,11 +26,11 @@
             <div class="top-bar">
                 <div class="company-name">Driftweb office</div>
                 <div class="dropdown">
-                    <i class="fa-solid fa-gear fa-xl" id="settingsButton"></i>
+                    <span>Gruppering </span><i class="fa-solid fa-gear fa-xl" id="settingsButton"></i>
                     <div class="dropdown-content" id="dropdownContent">
-                        <label for="distanceSlider">Afstand:</label>
+                        <label for="distanceSlider" class="sliderLabel">Afstand: <span id="distanceValue"></span><span> meter</span></label>
                         <input type="range" id="distanceSlider" min="0" max="500" value="50">
-                        <label for="dateSlider">Dage siden:</label>
+                        <label for="dateSlider" class="sliderLabel">Dage siden: <span id="dateValue"></span></label>
                         <input type="range" id="dateSlider" min="0" max="365" value="100">
                     </div>
                 </div>

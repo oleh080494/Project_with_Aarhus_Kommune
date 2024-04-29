@@ -480,3 +480,7 @@ button {
 .dropdown-content input[type="range"] {
   width: 100%;
 }
+
+.sliderLabel {
+  color: black;
+}
