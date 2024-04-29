@@ -411,8 +411,8 @@ function generateTipList() {
         </div>
         <div class="col-4 tipDate text-center">
             <p class="tipDate" style="margin-top:15px;">${formatDate(
-              tip["date"]
-            )}</p>
+      tip["date"]
+    )}</p>
         </div>
         <div class="col-3 tipCategory text-center" style="margin-top:15px;">
             <p>${tip["category"]}</p>
@@ -492,6 +492,28 @@ function generateTipList() {
     tipsList.appendChild(tipItem);
   });
 }
+
+
+let settingsButton = document.getElementById("settingsButton");
+let dropdownContent = document.getElementById("dropdownContent");
+
+settingsButton.addEventListener("click", function (event) {
+  event.stopPropagation();
+  if (dropdownContent.style.display == "block") {
+    dropdownContent.style.display = "none";
+    console.log("menu closed");
+  } else {
+    dropdownContent.style.display = "block";
+    console.log("menu opened");
+  }
+});
+
+document.addEventListener("click", function (event) {
+  if (!dropdownContent.contains(event.target) && event.target !== settingsButton) {
+    dropdownContent.style.display = "none";
+  }
+});
+
 
 map.on("click", onMapClick);
 
