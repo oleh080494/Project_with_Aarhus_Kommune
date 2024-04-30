@@ -350,7 +350,6 @@ function findMarker(lat, long) {
 
 function reloadMarkers() {
   markers.forEach((marker) => {
-    console.log(marker);
     map.removeLayer(marker);
   });
 
@@ -400,8 +399,8 @@ function generateTipList() {
         </div>
         <div class="col-4 tipDate text-center">
             <p class="tipDate" style="margin-top:15px;">${formatDate(
-      tip["date"]
-    )}</p>
+              tip["date"]
+            )}</p>
         </div>
         <div class="col-3 tipCategory text-center" style="margin-top:15px;">
             <p>${tip["category"]}</p>
@@ -416,10 +415,10 @@ function generateTipList() {
     </div>
     <div class="row tipActions">
             <div class="col-12">
-              <button type="button" class="btn btn-success btn-sm" id="sendBtn">Send videre</button>
-              <button type="button" class="btn btn-danger btn-sm" id="deleteBtn">Slet</button>
-              <button type="button" class="btn btn-primary btn-sm" id="approveAllBtn">Godkend alle</button>
-              <button type="button" class="btn btn-warning btn-sm" id="approveBtn">Godkend</button>
+              <button type="button" class="btn btn-warning btn-sm sendBtn">Send videre</button>
+              <button type="button" class="btn btn-danger btn-sm splitBtn">Split</button>
+              <button type="button" class="btn btn-primary btn-sm approveAllBtn" >Godkend alle</button>
+              <button type="button" class="btn btn-success btn-sm approveBtn">Godkend</button>
             </div>
     </div>`;
 
@@ -502,8 +501,116 @@ function generateTipList() {
       }
     });
 
+    tipItem.querySelector(".sendBtn").addEventListener("click", function () {
+      let id = tipItem.querySelector(".currentTab").getAttribute("id");
+      console.log("send");
+      deleteTip(id);
+    });
+
+    tipItem.querySelector(".splitBtn").addEventListener("click", function () {
+      let id = tipItem.querySelector(".currentTab").getAttribute("id");
+      console.log("split");
+      splitTip(id);
+    });
+
+    tipItem
+      .querySelector(".approveAllBtn")
+      .addEventListener("click", function () {
+        console.log("approve all");
+        let tips = tipItem.querySelectorAll(".tab");
+        tips.forEach((tip) => {
+          approveTip(tip.getAttribute("id"));
+        });
+      });
+
+    tipItem.querySelector(".approveBtn").addEventListener("click", function () {
+      let id = tipItem.querySelector(".currentTab").getAttribute("id");
+      console.log("approve");
+      approveTip(id);
+    });
+
     tipsList.appendChild(tipItem);
   });
+}
+
+async function deleteTip(tipId) {
+  try {
+    const response = await fetch(`/tip/${tipId}`, {
+      method: "DELETE",
+    });
+
+    if (response.ok) {
+      // The tip was deleted successfully
+      console.log("Tip deleted successfully");
+    } else {
+      // Deleting the tip failed
+      console.error("Failed to delete the tip");
+    }
+  } catch (error) {
+    console.error("An error occurred while deleting the tip:", error);
+  }
+}
+
+async function splitTip(tipId) {
+  try {
+    // Send a request to the server to split the tip
+    const response = await fetch(`/tips/split/${tipId}`, {
+      method: "PUT",
+      headers: {
+        "Content-Type": "application/json",
+      },
+    });
+
+    if (response.ok) {
+      // Splitting the tip was successful
+      console.log("Tip split successfully");
+    } else {
+      // Splitting the tip failed
+      console.error("Failed to split the tip");
+    }
+  } catch (error) {
+    console.error("An error occurred while splitting the tip:", error);
+  }
+}
+
+async function approveTip(tipId) {
+  try {
+    const response = await fetch(`/tips/approve/${tipId}`, {
+      method: "PUT",
+      headers: {
+        "Content-Type": "application/json",
+      },
+    });
+
+    if (!response.ok) {
+      throw new Error("Failed to approve tip");
+    }
+
+    // Handle the response or perform any other necessary actions
+    // ...
+  } catch (error) {
+    console.error(error);
+  }
+  console.log(tipList);
+}
+
+async function getSplitTips() {
+  try {
+    const response = await fetch("/tips/split", {
+      method: "GET",
+      headers: {
+        Accept: "application/json",
+      },
+    });
+    if (!response.ok) {
+      throw new Error("Failed to fetch split tips from the server");
+    }
+    const data = await response.json();
+    return data;
+  } catch (error) {
+    console.error(error);
+    return [];
+  }
 }
 
 //dropdown menu
@@ -522,7 +629,10 @@ settingsButton.addEventListener("click", function (event) {
 });
 
 document.addEventListener("click", function (event) {
-  if (!dropdownContent.contains(event.target) && event.target !== settingsButton) {
+  if (
+    !dropdownContent.contains(event.target) &&
+    event.target !== settingsButton
+  ) {
     dropdownContent.style.display = "none";
   }
 });
@@ -540,7 +650,7 @@ function updateValueDisplay(slider, display) {
 updateValueDisplay(distanceSlider, distanceValue);
 updateValueDisplay(dateSlider, dateValue);
 
-distanceSlider.addEventListener("input", function() {
+distanceSlider.addEventListener("input", function () {
   updateValueDisplay(distanceSlider, distanceValue);
   /* er ikk sikker på hvordan man ændrer backend værdier med sliders
   sortingRange = distanceValue;
@@ -549,12 +659,9 @@ distanceSlider.addEventListener("input", function() {
   */
 });
 
-dateSlider.addEventListener("input", function() {
+dateSlider.addEventListener("input", function () {
   updateValueDisplay(dateSlider, dateValue);
 });
-
-
-
 
 map.on("click", onMapClick);
 

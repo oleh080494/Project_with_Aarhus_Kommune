@@ -223,6 +223,8 @@ tip_list = [
         "description": "Cracks on the pavement causing hazard", "date": "2022-05-14", "long": 10.204774188587775, "lat": 56.147930002246194}
 ]
 
+split_list = []
+
 
 class Tip:
     def __init__(self, category):
@@ -390,7 +392,7 @@ calling the server with DELETE on /todo should remove the todo with the provided
 """
 
 
-@app.route("/todo/<path:id>", methods=["DELETE"])
+@app.route("/tip/<path:id>", methods=["DELETE"])
 def delete_tip(id):
     print(id)
     for i in range(len(tip_list)):
@@ -409,6 +411,25 @@ def group_tips(distance):
     return make_response(jsonify(return_list, "200"))
 
 
+@app.route("/tips/split/<path:id>", methods=["PUT"])
+def split_tip(id):
+    split_list.append(int(id))
+    print(split_list)
+    return make_response("200")
+
+
+@app.route("/tips/approve/<path:id>", methods=["PUT"])
+def approve_tip(id):
+    tip_list[int(id) - 1]["status"] = "godkendt"
+    print(tip_list[int(id) - 1]["status"])
+    return make_response("200")
+
+
+@app.route("/tips/split", methods=["GET"])
+def get_split_tip(id):
+    return make_response(jsonify(split_list, "200"))
+
+
 def get_tips_as_dict(list):
     tip_dicts = [tip.to_dict() for tip in list]
     return tip_dicts
@@ -421,14 +442,17 @@ def group_by_distance(distance):
         if tip not in checked_list:
             t = Tip(tip["category"])
             t.add_tip(tip)
-            for other_tip in tip_list:
-                if tip == other_tip or other_tip in checked_list:
-                    continue
-                else:
-                    if calc_dist(tip, other_tip) < float(distance) and same_category(tip, other_tip):
-                        t.add_tip(other_tip)
-                        checked_list.append(other_tip)
+            if (tip["id"] not in split_list):
+                for other_tip in tip_list:
+                    if tip == other_tip or other_tip in checked_list or other_tip["id"] in split_list:
+                        continue
+                    else:
+                        if calc_dist(tip, other_tip) < float(distance) and same_category(tip, other_tip):
+                            t.add_tip(other_tip)
+                            checked_list.append(other_tip)
                         # print(f"grouping {tip} with {other_tip}")
+            else:
+                print("found split tip")
             t.set_status(get_status_of_tip(t.list))
             t.set_date(get_oldest(t.list))
             checked_list.append(tip)
