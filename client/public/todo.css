@@ -413,6 +413,10 @@ button {
   border-radius: 0px !important;
 }
 
+.currentTab {
+  background-color: lightgrey;
+}
+
 .arrows {
   width: 15px;
   height: 10px;

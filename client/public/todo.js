@@ -18,6 +18,7 @@ let markerMap;
 
 let currentMarker;
 
+let prevTab;
 const key = "PR3R7lVXPeqogGsuGs6t";
 
 var map = L.map("map").setView([56.149667, 10.18], 12);
@@ -386,18 +387,6 @@ function generateTipList() {
   let tipsList = document.getElementById("tipsList");
   tipsList.innerHTML = "";
   tipList.forEach((tip) => {
-    let uplanlagtIcon = document.createElement("img");
-    uplanlagtIcon.src = "../static/images/uplanlagt.png";
-    uplanlagtIcon.classList.add("uplanlagtIcon");
-
-    let startetIcon = document.createElement("img");
-    startetIcon.src = "../static/images/startet.png";
-    startetIcon.classList.add("startetIcon");
-
-    let godkendtIcon = document.createElement("img");
-    godkendtIcon.src = "../static/images/godkendt.png";
-    godkendtIcon.classList.add("godkendtIcon");
-
     let list = tip["list"];
     let tipItem = document.createElement("li");
     tipItem.classList.add("tip");
@@ -405,7 +394,7 @@ function generateTipList() {
     let tipRow = document.createElement("div");
     tipRow.classList.add("row");
 
-    let text = `<div class="row tipInfo">
+    let text = `<div class="row tipInfo info-div">
         <div class="col-2 tipData text-center" style="margin-top:15px;">
             <p>${list.length}</p>
         </div>
@@ -419,55 +408,79 @@ function generateTipList() {
         </div>
         <div class="col-3 tipStatus text-center" ></div>
     </div>
-    <div class="row tabs"></div>
+    <div class="row">
+            <div class="col-12 tabs"></div>
+    </div>
     <div class="row underTip">
         <div class="row"></div>
+    </div>
+    <div class="row tipActions">
+            <div class="col-12">
+              <button type="button" class="btn btn-success btn-sm" id="sendBtn">Send videre</button>
+              <button type="button" class="btn btn-danger btn-sm" id="deleteBtn">Slet</button>
+              <button type="button" class="btn btn-primary btn-sm" id="approveAllBtn">Godkend alle</button>
+              <button type="button" class="btn btn-warning btn-sm" id="approveBtn">Godkend</button>
+            </div>
     </div>`;
 
     tipItem.innerHTML = text;
 
-    let infoDiv = document.createElement("div");
-    infoDiv.classList.add("info-div");
+    let infoDiv = tipItem.querySelector(".tipInfo");
 
     let tipStatus = tipItem.querySelector(".tipStatus");
 
     if (tip["status"] === "uplanlagt") {
+      let uplanlagtIcon = document.createElement("img");
+      uplanlagtIcon.src = "../static/images/uplanlagt.png";
+      uplanlagtIcon.classList.add("uplanlagtIcon");
       tipStatus.appendChild(uplanlagtIcon);
     } else if (tip["status"] === "startet") {
+      let startetIcon = document.createElement("img");
+      startetIcon.src = "../static/images/startet.png";
+      startetIcon.classList.add("startetIcon");
       tipStatus.appendChild(startetIcon);
     } else {
+      let godkendtIcon = document.createElement("img");
+      godkendtIcon.src = "../static/images/godkendt.png";
+      godkendtIcon.classList.add("godkendtIcon");
       tipStatus.appendChild(godkendtIcon);
     }
     //statusSpan.textContent = tip["status"];
     //tipItem.appendChild(statusSpan);
 
-    tipItem.appendChild(infoDiv);
-
-    let tabsContainer = document.createElement("div");
+    let tabsContainer = tipItem.querySelector(".tabs");
     tabsContainer.classList.add("tabs-container");
     tabsContainer.style.display = "flex";
     tabsContainer.style.display = "none";
 
     for (let i = 0; i < list.length; i++) {
       let tab = document.createElement("div");
+
       tab.classList.add("tab");
+      tab.setAttribute("id", list[i].id);
       tab.textContent = `BorgerTip ${i + 1}`;
+      if (i == 0) {
+        tab.classList.add("currentTab");
+      }
       tab.addEventListener("click", (event) => {
+        tabsContainer
+          .querySelector(".currentTab")
+          .classList.remove("currentTab");
         event.stopPropagation();
+        tab.classList.add("currentTab");
+        prevTab = tab;
         detailsDiv.innerHTML = `<div class="description" id="descriptionBox"><b>${list[i].description}<b></div> - Indsendt af ${list[i].author}`;
       });
       tabsContainer.appendChild(tab);
     }
-    tipItem.appendChild(tabsContainer);
 
-    let detailsDiv = document.createElement("div");
+    let detailsDiv = tipItem.querySelector(".underTip");
     detailsDiv.classList.add("details");
     detailsDiv.style.display = "none";
     detailsDiv.innerHTML = `<div class="description" id="descriptionBox"><b>${list[0].description}<b></div> - Indsendt af ${list[0].author}`;
-    tipItem.appendChild(detailsDiv);
 
     // Add a click event listener to the toggleButton
-    tipItem.addEventListener("click", function () {
+    infoDiv.addEventListener("click", function () {
       if (detailsDiv.style.display == "none") {
         findMarker(list[0].lat, list[0].long).openPopup();
         map.flyTo([list[0].lat, list[0].long], 14, { duration: 1 });
