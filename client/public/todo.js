@@ -11,6 +11,7 @@ let sortingStatus = "all";
 let sortingBy = "date";
 let sortingDirection = "down";
 let sortingRange = "500";
+let sortingDateRange = "100";
 
 let addButton = document.getElementById("addButton");
 
@@ -63,8 +64,9 @@ generateSideBarActionListeners();
 generateSortingActionListeners();
 
 async function reloadMap() {
-  let tipUrl = `/tips/sort/${sortingStatus}/${sortingBy}/${sortingDirection}/${sortingRange}`;
+  let tipUrl = `/tips/sort/${sortingStatus}/${sortingBy}/${sortingDirection}/${sortingRange}/${sortingDateRange}`;
   tipList = await getTipsFromServer(tipUrl);
+  console.log(tipList);
   generateTipList();
   reloadMarkers();
 }
@@ -352,9 +354,6 @@ function reloadMarkers() {
   markers.forEach((marker) => {
     map.removeLayer(marker);
   });
-
-  console.log(markers);
-  console.log("reloading markers");
   markers = [];
 
   console.log(markers);
@@ -616,6 +615,7 @@ async function getSplitTips() {
 //dropdown menu
 let settingsButton = document.getElementById("settingsButton");
 let dropdownContent = document.getElementById("dropdownContent");
+let saveButton = document.getElementById("saveButton");
 
 settingsButton.addEventListener("click", function (event) {
   event.stopPropagation();
@@ -626,6 +626,17 @@ settingsButton.addEventListener("click", function (event) {
     dropdownContent.style.display = "block";
     console.log("menu opened");
   }
+});
+
+saveButton.addEventListener("click", function () {
+  dropdownContent.style.display = "none";
+  let distance = document.getElementById("distanceValue").textContent;
+  let dateRange = document.getElementById("dateValue").textContent;
+  sortingRange = distance;
+  sortingDateRange = dateRange;
+  reloadMap().then(() => {
+    placeNumbersOnMap();
+  });
 });
 
 document.addEventListener("click", function (event) {

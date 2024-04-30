@@ -314,15 +314,22 @@ def get_oldest(data):
     return oldest
 
 
-@app.route("/tips/sort/<status>/<sorting>/<direction>/<distance>", methods=["GET"])
-def sort_tips(status, sorting, direction, distance):
+@app.route("/tips/sort/<status>/<sorting>/<direction>/<distance>/<days>", methods=["GET"])
+def sort_tips(status, sorting, direction, distance, days):
     dir = False
     if str(direction) == "up":
         dir = False
     elif str(direction) == "down":
         dir = True
 
-    return_list = group_by_distance(distance)
+    days = int(days)
+
+    return_list = [tip for tip in tip_list if (
+        datetime.now() - datetime.strptime(tip["date"], "%Y-%m-%d")).days <= days]
+
+    print(return_list)
+
+    return_list = group_by_distance(return_list, distance)
 
     status = str(status)
     if status != "all":
@@ -435,15 +442,15 @@ def get_tips_as_dict(list):
     return tip_dicts
 
 
-def group_by_distance(distance):
+def group_by_distance(tipList, distance):
     checked_list = list()
     return_list = list()
-    for tip in reversed(tip_list):
+    for tip in reversed(tipList):
         if tip not in checked_list:
             t = Tip(tip["category"])
             t.add_tip(tip)
             if (tip["id"] not in split_list):
-                for other_tip in tip_list:
+                for other_tip in tipList:
                     if tip == other_tip or other_tip in checked_list or other_tip["id"] in split_list:
                         continue
                     else:
