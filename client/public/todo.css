@@ -457,3 +457,34 @@ button {
   width: 80px;
   height: 80px;
 }
+
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  background-color: #f9f9f9;
+  min-width: 160px;
+  padding: 10px;
+  z-index: 1;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  right: 0;
+  z-index: 100000000000000;
+}
+
+.dropdown-content label {
+  display: block;
+  margin-bottom: 5px;
+}
+
+.dropdown-content input[type="range"] {
+  width: 100%;
+}
+
+.sliderLabel {
+  color: black;
+}

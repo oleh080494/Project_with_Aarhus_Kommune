@@ -400,8 +400,8 @@ function generateTipList() {
         </div>
         <div class="col-4 tipDate text-center">
             <p class="tipDate" style="margin-top:15px;">${formatDate(
-              tip["date"]
-            )}</p>
+      tip["date"]
+    )}</p>
         </div>
         <div class="col-3 tipCategory text-center" style="margin-top:15px;">
             <p>${tip["category"]}</p>
@@ -505,6 +505,56 @@ function generateTipList() {
     tipsList.appendChild(tipItem);
   });
 }
+
+//dropdown menu
+let settingsButton = document.getElementById("settingsButton");
+let dropdownContent = document.getElementById("dropdownContent");
+
+settingsButton.addEventListener("click", function (event) {
+  event.stopPropagation();
+  if (dropdownContent.style.display == "block") {
+    dropdownContent.style.display = "none";
+    console.log("menu closed");
+  } else {
+    dropdownContent.style.display = "block";
+    console.log("menu opened");
+  }
+});
+
+document.addEventListener("click", function (event) {
+  if (!dropdownContent.contains(event.target) && event.target !== settingsButton) {
+    dropdownContent.style.display = "none";
+  }
+});
+
+//sliders
+var distanceSlider = document.getElementById("distanceSlider");
+var distanceValue = document.getElementById("distanceValue");
+var dateSlider = document.getElementById("dateSlider");
+var dateValue = document.getElementById("dateValue");
+
+function updateValueDisplay(slider, display) {
+  display.textContent = slider.value;
+}
+
+updateValueDisplay(distanceSlider, distanceValue);
+updateValueDisplay(dateSlider, dateValue);
+
+distanceSlider.addEventListener("input", function() {
+  updateValueDisplay(distanceSlider, distanceValue);
+  /* er ikk sikker på hvordan man ændrer backend værdier med sliders
+  sortingRange = distanceValue;
+  console.log(sortingRange);
+  reloadMap();
+  */
+});
+
+dateSlider.addEventListener("input", function() {
+  updateValueDisplay(dateSlider, dateValue);
+});
+
+
+
 
 map.on("click", onMapClick);
 
