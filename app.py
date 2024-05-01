@@ -284,13 +284,6 @@ calling the server with GET on /todo should return all todos
 """
 
 
-@app.route("/tips/<distance>", methods=["GET"])
-def get_tips(distance):
-    return_list = group_by_distance(distance)
-    return_list = get_tips_as_dict(return_list)
-    return make_response(jsonify(return_list, "200"))
-
-
 def generate_tip_list():
     return_list = list()
     for tip in tip_list:
@@ -310,7 +303,6 @@ def get_oldest(data):
             tip["date"], "%Y-%m-%d")
         if (date < oldest):
             oldest = date
-
     return oldest
 
 
