@@ -11,7 +11,7 @@ let sortingStatus = "all";
 let sortingBy = "date";
 let sortingDirection = "down";
 let sortingRange = "500";
-let sortingDateRange = "100";
+let sortingDateRange = "730";
 
 let addButton = document.getElementById("addButton");
 
