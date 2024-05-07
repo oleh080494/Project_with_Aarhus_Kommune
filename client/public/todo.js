@@ -467,23 +467,7 @@ function generateTipList() {
         event.stopPropagation();
         tab.classList.add("currentTab");
         prevTab = tab;
-        detailsDiv.innerHTML = `<div class="context"><div class="description" id="descriptionBox"><b>${list[i].description}<b></div> <div class="date">Date: ${list[i].date}</div></div><div class="author">   - Indsendt af ${list[i].author} </div>`;
-        if (list[i].status === "uplanlagt") {
-          let uplanlagtIcon = document.createElement("img");
-          uplanlagtIcon.src = "../static/images/uplanlagt.png";
-          uplanlagtIcon.classList.add("uplanlagtIcon");
-          tipStatus.appendChild(uplanlagtIcon);
-        } else if (list[i].status === "startet") {
-          let startetIcon = document.createElement("img");
-          startetIcon.src = "../static/images/startet.png";
-          startetIcon.classList.add("startetIcon");
-          tipStatus.appendChild(startetIcon);
-        } else {
-          let godkendtIcon = document.createElement("img");
-          godkendtIcon.src = "../static/images/godkendt.png";
-          godkendtIcon.classList.add("godkendtIcon");
-          tipStatus.appendChild(godkendtIcon);
-        }
+        detailsDiv.innerHTML = `<div class="context"><div class="description" id="descriptionBox"><b>${list[i].description}</b></div> <div class="date">Date: ${list[i].date}</div></div><div class="context"> <div class="author">   - Indsendt af ${list[i].author} </div><div class="status1">Status: ${list[i].status} </div></div>`;
       });
       tabsContainer.appendChild(tab);
     }
@@ -491,7 +475,7 @@ function generateTipList() {
     let detailsDiv = tipItem.querySelector(".underTip");
     detailsDiv.classList.add("details");
     detailsDiv.style.display = "none";
-    detailsDiv.innerHTML = `<div class="context"><div class="description" id="descriptionBox"><b>${list[0].description}<b></div> <div class="date">Date: ${list[0].date}</div></div><div class="author">   - Indsendt af ${list[0].author} </div>`;
+    detailsDiv.innerHTML = `<div class="context"><div class="description" id="descriptionBox"><b>${list[0].description}</b></div> <div class="date">Date: ${list[0].date}</div></div><div class="context"> <div class="author">   - Indsendt af ${list[0].author} </div><div class="status1">Status: ${list[0].status} </div></div>`;
 
     // Add a click event listener to the toggleButton
     infoDiv.addEventListener("click", function () {

@@ -70,6 +70,16 @@ input[type="text"] {
   justify-content: space-between;
 }
 
+.context1 {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+}
+
+.status1 {
+  margin-right: 5px;
+}
+
 .author {
   margin-left: 5px;
 }
