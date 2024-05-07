@@ -64,7 +64,32 @@ input[type="text"] {
   background-color: lightgrey;
 }
 
-.descriptionBox {
+.context {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+}
+
+.context1 {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+}
+
+.status1 {
+  margin-right: 5px;
+}
+
+.author {
+  margin-left: 5px;
+}
+
+.description {
+  margin-left: 5px;
+}
+
+.date {
+  margin-right: 5px;
 }
 .sort-options button {
   font-size: small;
@@ -179,11 +204,6 @@ button {
   list-style-type: none;
   height: 87vh;
   padding: 0;
-}
-
-.description {
-  display: flex;
-  flex-direction: row;
 }
 
 .info-div {

@@ -11,7 +11,7 @@ let sortingStatus = "all";
 let sortingBy = "date";
 let sortingDirection = "down";
 let sortingRange = "500";
-let sortingDateRange = "100";
+let sortingDateRange = "730";
 
 let addButton = document.getElementById("addButton");
 
@@ -467,7 +467,7 @@ function generateTipList() {
         event.stopPropagation();
         tab.classList.add("currentTab");
         prevTab = tab;
-        detailsDiv.innerHTML = `<div class="description" id="descriptionBox"><b>${list[i].description}<b></div> - Indsendt af ${list[i].author}`;
+        detailsDiv.innerHTML = `<div class="context"><div class="description" id="descriptionBox"><b>${list[i].description}</b></div> <div class="date">Date: ${list[i].date}</div></div><div class="context"> <div class="author">   - Indsendt af ${list[i].author} </div><div class="status1">Status: ${list[i].status} </div></div>`;
       });
       tabsContainer.appendChild(tab);
     }
@@ -475,7 +475,7 @@ function generateTipList() {
     let detailsDiv = tipItem.querySelector(".underTip");
     detailsDiv.classList.add("details");
     detailsDiv.style.display = "none";
-    detailsDiv.innerHTML = `<div class="description" id="descriptionBox"><b>${list[0].description}<b></div> - Indsendt af ${list[0].author}`;
+    detailsDiv.innerHTML = `<div class="context"><div class="description" id="descriptionBox"><b>${list[0].description}</b></div> <div class="date">Date: ${list[0].date}</div></div><div class="context"> <div class="author">   - Indsendt af ${list[0].author} </div><div class="status1">Status: ${list[0].status} </div></div>`;
 
     // Add a click event listener to the toggleButton
     infoDiv.addEventListener("click", function () {
