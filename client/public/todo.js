@@ -504,12 +504,18 @@ function generateTipList() {
       let id = tipItem.querySelector(".currentTab").getAttribute("id");
       console.log("send");
       deleteTip(id);
+      reloadMap().then(() => {
+        placeNumbersOnMap();
+      });
     });
 
     tipItem.querySelector(".splitBtn").addEventListener("click", function () {
       let id = tipItem.querySelector(".currentTab").getAttribute("id");
       console.log("split");
       splitTip(id);
+      reloadMap().then(() => {
+        placeNumbersOnMap();
+      });
     });
 
     tipItem
@@ -520,12 +526,18 @@ function generateTipList() {
         tips.forEach((tip) => {
           approveTip(tip.getAttribute("id"));
         });
+        reloadMap().then(() => {
+          placeNumbersOnMap();
+        });
       });
 
     tipItem.querySelector(".approveBtn").addEventListener("click", function () {
       let id = tipItem.querySelector(".currentTab").getAttribute("id");
       console.log("approve");
       approveTip(id);
+      reloadMap().then(() => {
+        placeNumbersOnMap();
+      });
     });
 
     tipsList.appendChild(tipItem);
